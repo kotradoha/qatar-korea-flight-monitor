@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2026-11-29T17:22:06+00:00",
- "generated_at_doha": "2026-11-29 20:22",
- "generated_at_seoul": "2026-11-30 02:22",
+ "generated_at_utc": "2026-11-29T17:37:06+00:00",
+ "generated_at_doha": "2026-11-29 20:37",
+ "generated_at_seoul": "2026-11-30 02:37",
  "degraded": false,
  "fetch_health": {
   "ok": 79,
@@ -16,7 +16,7 @@
   "warning_stated": true,
   "advisories": [],
   "source": "https://safeairspace.net/qatar/",
-  "checked_at_utc": "2026-11-29T17:22:12+00:00",
+  "checked_at_utc": "2026-11-29T17:37:12+00:00",
   "ok": true,
   "level": "caution",
   "cancel_recent": 0,
@@ -24,17 +24,7 @@
   "status": "caution",
   "override": null
  },
- "alerts": [
-  {
-   "flight": "QR859",
-   "date": "2026-11-30",
-   "type": "delay",
-   "dep": 0,
-   "arr": 26,
-   "minutes": 26,
-   "state": "expected"
-  }
- ],
+ "alerts": [],
  "travel_updates": [],
  "qr_notices": [],
  "news_notices": [],
@@ -235,7 +225,7 @@
      "label": "11/29 (일)",
      "label_en": "Sun 11/29",
      "dep": "00:10",
-     "arr": "04:50",
+     "arr": "04:43",
      "sched_dep_eff": "01:20",
      "sched_arr_eff": "05:20",
      "kind": "landed",
@@ -243,6 +233,14 @@
      "delay": 0,
      "confirmed": true,
      "board": {
+      "doha": {
+       "status": "All Bags Delivered",
+       "statusCode": "ABD",
+       "sched": "04:45",
+       "est": "04:43",
+       "other": "ICN",
+       "source": "HIA"
+      },
       "korea": {
        "status": "Departure",
        "sched": "0015",
@@ -252,6 +250,7 @@
       }
      },
      "delay_dep": 0,
+     "delay_arr": 0,
      "board_ok": true
     },
     {
@@ -259,16 +258,24 @@
      "label": "11/30 (월)",
      "label_en": "Mon 11/30",
      "dep": "00:11",
-     "arr": "05:11",
+     "arr": "04:45",
      "sched_dep_eff": "00:15",
      "sched_arr_eff": "04:45",
      "kind": "inflight",
      "cls": "good",
-     "delay": 26,
+     "delay": 9,
      "confirmed": true,
      "delay_dep": 0,
-     "delay_arr": 26,
+     "delay_arr": 9,
      "board": {
+      "doha": {
+       "status": "Scheduled",
+       "statusCode": "SH",
+       "sched": "04:45",
+       "est": "04:54",
+       "other": "ICN",
+       "source": "HIA"
+      },
       "korea": {
        "status": "Departure",
        "sched": "0015",
@@ -373,6 +380,14 @@
    ],
    "position": null,
    "board": {
+    "doha": {
+     "status": "Scheduled",
+     "statusCode": "SH",
+     "sched": "04:45",
+     "est": "04:54",
+     "other": "ICN",
+     "source": "HIA"
+    },
     "korea": {
      "status": "Departure",
      "sched": "0015",
@@ -386,11 +401,12 @@
     "label": "11/29 (일)",
     "label_en": "Sun 11/29",
     "dep": "00:10",
-    "arr": "04:50",
+    "arr": "04:43",
     "kind": "landed",
     "cls": "good",
     "delay": 0,
     "delay_dep": 0,
+    "delay_arr": 0,
     "confirmed": true
    }
   },
@@ -563,9 +579,54 @@
   ]
  },
  "boards": {
-  "checked_at_utc": "2026-11-29T17:22:06+00:00",
+  "checked_at_utc": "2026-11-29T17:37:06+00:00",
   "hamad": {
-   "ok": false
+   "ok": true,
+   "departures": {},
+   "arrivals": {
+    "QR859@2026-11-26": {
+     "status": "All Bags Delivered",
+     "statusCode": "ABD",
+     "sched": "04:45",
+     "est": "04:28",
+     "other": "ICN"
+    },
+    "QR859@2026-11-27": {
+     "status": "All Bags Delivered",
+     "statusCode": "ABD",
+     "sched": "04:45",
+     "est": "04:20",
+     "other": "ICN"
+    },
+    "QR863@2026-11-27": {
+     "status": "All Bags Delivered",
+     "statusCode": "ABD",
+     "sched": "23:00",
+     "est": "22:37",
+     "other": "ICN"
+    },
+    "QR859@2026-11-28": {
+     "status": "All Bags Delivered",
+     "statusCode": "ABD",
+     "sched": "04:45",
+     "est": "04:27",
+     "other": "ICN"
+    },
+    "QR859@2026-11-29": {
+     "status": "All Bags Delivered",
+     "statusCode": "ABD",
+     "sched": "04:45",
+     "est": "04:43",
+     "other": "ICN"
+    },
+    "QR859@2026-11-30": {
+     "status": "Scheduled",
+     "statusCode": "SH",
+     "sched": "04:45",
+     "est": "04:54",
+     "other": "ICN"
+    }
+   }
   },
   "icn": {
    "ok": true,
@@ -617,7 +678,7 @@
   }
  },
  "integrity": {
-  "checked_at_utc": "2026-11-29T17:26:45+00:00",
+  "checked_at_utc": "2026-11-29T17:42:05+00:00",
   "flags": [],
   "material": false
  }
