@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2026-11-30T19:52:07+00:00",
- "generated_at_doha": "2026-11-30 22:52",
- "generated_at_seoul": "2026-12-01 04:52",
+ "generated_at_utc": "2026-11-30T20:07:07+00:00",
+ "generated_at_doha": "2026-11-30 23:07",
+ "generated_at_seoul": "2026-12-01 05:07",
  "degraded": false,
  "fetch_health": {
   "ok": 81,
@@ -16,7 +16,7 @@
   "warning_stated": true,
   "advisories": [],
   "source": "https://safeairspace.net/qatar/",
-  "checked_at_utc": "2026-11-30T19:52:18+00:00",
+  "checked_at_utc": "2026-11-30T20:07:12+00:00",
   "ok": true,
   "level": "caution",
   "cancel_recent": 0,
@@ -24,7 +24,17 @@
   "status": "caution",
   "override": null
  },
- "alerts": [],
+ "alerts": [
+  {
+   "flight": "QR859",
+   "date": "2026-12-01",
+   "type": "delay",
+   "dep": 0,
+   "arr": 21,
+   "minutes": 21,
+   "state": "expected"
+  }
+ ],
  "travel_updates": [],
  "qr_notices": [],
  "news_notices": [],
@@ -218,8 +228,9 @@
    "note": "매일 운항",
    "note_en": "Daily",
    "badge": {
-    "state": "good",
-    "kind": "normal"
+    "state": "warn",
+    "kind": "delayed",
+    "delay": 21
    },
    "days": [
     {
@@ -251,13 +262,15 @@
      "label": "12/1 (화)",
      "label_en": "Tue 12/1",
      "dep": "00:12",
-     "arr": "04:54",
+     "arr": "05:11",
      "sched_dep_eff": "00:15",
      "sched_arr_eff": "04:45",
      "kind": "inflight",
      "cls": "good",
-     "delay": 0,
+     "delay": 21,
      "confirmed": true,
+     "delay_dep": 0,
+     "delay_arr": 21,
      "board": {
       "korea": {
        "status": "Departure",
@@ -267,7 +280,6 @@
        "source": "ICN"
       }
      },
-     "delay_dep": 0,
      "board_ok": true
     },
     {
@@ -561,7 +573,7 @@
   ]
  },
  "boards": {
-  "checked_at_utc": "2026-11-30T19:52:07+00:00",
+  "checked_at_utc": "2026-11-30T20:07:07+00:00",
   "hamad": {
    "ok": false
   },
@@ -616,7 +628,7 @@
   }
  },
  "integrity": {
-  "checked_at_utc": "2026-11-30T19:57:04+00:00",
+  "checked_at_utc": "2026-11-30T20:11:59+00:00",
   "flags": [],
   "material": false
  }
