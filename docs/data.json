@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2026-11-30T10:52:08+00:00",
- "generated_at_doha": "2026-11-30 13:52",
- "generated_at_seoul": "2026-11-30 19:52",
+ "generated_at_utc": "2026-11-30T11:07:10+00:00",
+ "generated_at_doha": "2026-11-30 14:07",
+ "generated_at_seoul": "2026-11-30 20:07",
  "degraded": false,
  "fetch_health": {
   "ok": 79,
@@ -16,7 +16,7 @@
   "warning_stated": true,
   "advisories": [],
   "source": "https://safeairspace.net/qatar/",
-  "checked_at_utc": "2026-11-30T10:52:13+00:00",
+  "checked_at_utc": "2026-11-30T11:07:35+00:00",
   "ok": true,
   "level": "caution",
   "cancel_recent": 0,
@@ -280,6 +280,8 @@
      "cls": "good",
      "delay": 0,
      "confirmed": true,
+     "delay_dep": 0,
+     "delay_arr": 0,
      "board": {
       "doha": {
        "status": "Scheduled",
@@ -290,7 +292,6 @@
        "source": "HIA"
       }
      },
-     "delay_arr": 0,
      "board_ok": true
     },
     {
@@ -573,7 +574,7 @@
   ]
  },
  "boards": {
-  "checked_at_utc": "2026-11-30T10:52:08+00:00",
+  "checked_at_utc": "2026-11-30T11:07:10+00:00",
   "hamad": {
    "ok": true,
    "departures": {
@@ -683,7 +684,8 @@
    "2026-12-02": "17:15",
    "2026-12-03": "17:15",
    "2026-12-04": "17:15",
-   "2026-12-05": "17:15"
+   "2026-12-05": "17:15",
+   "2026-12-06": "17:15"
   },
   "QR862": {
    "2026-12-04": "10:30"
@@ -701,7 +703,7 @@
   }
  },
  "integrity": {
-  "checked_at_utc": "2026-11-30T10:57:20+00:00",
+  "checked_at_utc": "2026-11-30T11:13:30+00:00",
   "flags": [],
   "material": false
  }
