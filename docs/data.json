@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2026-12-03T17:07:08+00:00",
- "generated_at_doha": "2026-12-03 20:07",
- "generated_at_seoul": "2026-12-04 02:07",
+ "generated_at_utc": "2026-12-03T17:22:08+00:00",
+ "generated_at_doha": "2026-12-03 20:22",
+ "generated_at_seoul": "2026-12-04 02:22",
  "degraded": false,
  "fetch_health": {
   "ok": 81,
@@ -16,7 +16,7 @@
   "warning_stated": true,
   "advisories": [],
   "source": "https://safeairspace.net/qatar/",
-  "checked_at_utc": "2026-12-03T17:07:24+00:00",
+  "checked_at_utc": "2026-12-03T17:22:24+00:00",
   "ok": true,
   "level": "caution",
   "cancel_recent": 0,
@@ -69,19 +69,11 @@
      "sched_arr_eff": "18:30",
      "kind": "landed",
      "cls": "good",
-     "delay": 0,
+     "delay": 17,
      "confirmed": true,
-     "delay_dep": 0,
+     "delay_dep": 17,
      "delay_arr": 0,
      "board": {
-      "doha": {
-       "status": "Departed",
-       "statusCode": "DP",
-       "sched": "02:40",
-       "est": "02:57",
-       "other": "ICN",
-       "source": "HIA"
-      },
       "korea": {
        "status": "Arrived",
        "sched": "1715",
@@ -105,14 +97,6 @@
      "delay": 0,
      "confirmed": true,
      "board": {
-      "doha": {
-       "status": "Scheduled",
-       "statusCode": "SH",
-       "sched": "02:15",
-       "est": "02:15",
-       "other": "ICN",
-       "source": "HIA"
-      },
       "korea": {
        "status": "",
        "sched": "1715",
@@ -121,7 +105,6 @@
        "source": "ICN"
       }
      },
-     "delay_dep": 0,
      "delay_arr": 0,
      "board_ok": true
     },
@@ -206,14 +189,6 @@
    ],
    "position": null,
    "board": {
-    "doha": {
-     "status": "Departed",
-     "statusCode": "DP",
-     "sched": "02:40",
-     "est": "02:57",
-     "other": "ICN",
-     "source": "HIA"
-    },
     "korea": {
      "status": "Arrived",
      "sched": "1715",
@@ -230,8 +205,8 @@
     "arr": "17:53",
     "kind": "landed",
     "cls": "good",
-    "delay": 0,
-    "delay_dep": 0,
+    "delay": 17,
+    "delay_dep": 17,
     "delay_arr": 0,
     "confirmed": true
    }
@@ -496,14 +471,6 @@
      "delay": 0,
      "confirmed": true,
      "board": {
-      "doha": {
-       "status": "Departed",
-       "statusCode": "DP",
-       "sched": "19:30",
-       "est": "19:37",
-       "other": "ICN",
-       "source": "HIA"
-      },
       "korea": {
        "status": "",
        "sched": "1030",
@@ -512,7 +479,6 @@
        "source": "ICN"
       }
      },
-     "delay_dep": 0,
      "delay_arr": 0,
      "board_ok": true
     },
@@ -545,14 +511,6 @@
    ],
    "position": null,
    "board": {
-    "doha": {
-     "status": "Departed",
-     "statusCode": "DP",
-     "sched": "19:30",
-     "est": "19:37",
-     "other": "ICN",
-     "source": "HIA"
-    },
     "korea": {
      "status": "",
      "sched": "1030",
@@ -724,46 +682,10 @@
   ]
  },
  "boards": {
-  "checked_at_utc": "2026-12-03T17:07:08+00:00",
+  "checked_at_utc": "2026-12-03T17:22:08+00:00",
   "hamad": {
    "ok": true,
-   "departures": {
-    "QR858@2026-12-01": {
-     "status": "Departed",
-     "statusCode": "DP",
-     "sched": "02:15",
-     "est": "02:30",
-     "other": "ICN"
-    },
-    "QR858@2026-12-02": {
-     "status": "Departed",
-     "statusCode": "DP",
-     "sched": "02:40",
-     "est": "02:53",
-     "other": "ICN"
-    },
-    "QR858@2026-12-03": {
-     "status": "Departed",
-     "statusCode": "DP",
-     "sched": "02:40",
-     "est": "02:57",
-     "other": "ICN"
-    },
-    "QR862@2026-12-03": {
-     "status": "Departed",
-     "statusCode": "DP",
-     "sched": "19:30",
-     "est": "19:37",
-     "other": "ICN"
-    },
-    "QR858@2026-12-04": {
-     "status": "Scheduled",
-     "statusCode": "SH",
-     "sched": "02:15",
-     "est": "02:15",
-     "other": "ICN"
-    }
-   },
+   "departures": {},
    "arrivals": {
     "QR859@2026-11-30": {
      "status": "All Bags Delivered",
@@ -878,7 +800,7 @@
   }
  },
  "integrity": {
-  "checked_at_utc": "2026-12-03T17:12:56+00:00",
+  "checked_at_utc": "2026-12-03T17:27:22+00:00",
   "flags": [],
   "material": false
  }
