@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2026-12-05T17:07:06+00:00",
- "generated_at_doha": "2026-12-05 20:07",
- "generated_at_seoul": "2026-12-06 02:07",
+ "generated_at_utc": "2026-12-05T17:22:08+00:00",
+ "generated_at_doha": "2026-12-05 20:22",
+ "generated_at_seoul": "2026-12-06 02:22",
  "degraded": false,
  "fetch_health": {
   "ok": 79,
@@ -16,7 +16,7 @@
   "warning_stated": true,
   "advisories": [],
   "source": "https://safeairspace.net/qatar/",
-  "checked_at_utc": "2026-12-05T17:07:12+00:00",
+  "checked_at_utc": "2026-12-05T17:22:33+00:00",
   "ok": true,
   "level": "caution",
   "cancel_recent": 0,
@@ -290,6 +290,13 @@
        "est": "04:40",
        "other": "ICN",
        "source": "HIA"
+      },
+      "korea": {
+       "status": "Departure",
+       "sched": "0020",
+       "est": "0017",
+       "airport": "DOH",
+       "source": "ICN"
       }
      },
      "board_ok": true
@@ -395,6 +402,13 @@
      "est": "04:40",
      "other": "ICN",
      "source": "HIA"
+    },
+    "korea": {
+     "status": "Departure",
+     "sched": "0020",
+     "est": "0017",
+     "airport": "DOH",
+     "source": "ICN"
     }
    },
    "last_done": {
@@ -587,7 +601,7 @@
   ]
  },
  "boards": {
-  "checked_at_utc": "2026-12-05T17:07:06+00:00",
+  "checked_at_utc": "2026-12-05T17:22:08+00:00",
   "hamad": {
    "ok": true,
    "departures": {
@@ -689,7 +703,14 @@
      "airport": "DOH"
     }
    },
-   "departures": {}
+   "departures": {
+    "QR859@2026-12-06": {
+     "status": "Departure",
+     "sched": "0020",
+     "est": "0017",
+     "airport": "DOH"
+    }
+   }
   }
  },
  "icn_future": {
@@ -711,7 +732,7 @@
   }
  },
  "integrity": {
-  "checked_at_utc": "2026-12-05T17:13:08+00:00",
+  "checked_at_utc": "2026-12-05T17:28:37+00:00",
   "flags": [],
   "material": false
  }
