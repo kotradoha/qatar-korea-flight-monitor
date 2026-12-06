@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2026-12-06T21:37:06+00:00",
- "generated_at_doha": "2026-12-07 00:37",
- "generated_at_seoul": "2026-12-07 06:37",
+ "generated_at_utc": "2026-12-06T21:52:06+00:00",
+ "generated_at_doha": "2026-12-07 00:52",
+ "generated_at_seoul": "2026-12-07 06:52",
  "degraded": false,
  "fetch_health": {
   "ok": 79,
@@ -16,7 +16,7 @@
   "warning_stated": true,
   "advisories": [],
   "source": "https://safeairspace.net/qatar/",
-  "checked_at_utc": "2026-12-06T21:37:11+00:00",
+  "checked_at_utc": "2026-12-06T21:52:12+00:00",
   "ok": true,
   "level": "caution",
   "cancel_recent": 0,
@@ -86,8 +86,8 @@
      "confirmed": true,
      "board": {
       "doha": {
-       "status": "Go to Gate",
-       "statusCode": "GO",
+       "status": "Check In Open",
+       "statusCode": "CO",
        "sched": "02:15",
        "est": "02:15",
        "other": "ICN",
@@ -192,8 +192,8 @@
    "position": null,
    "board": {
     "doha": {
-     "status": "Go to Gate",
-     "statusCode": "GO",
+     "status": "Check In Open",
+     "statusCode": "CO",
      "sched": "02:15",
      "est": "02:15",
      "other": "ICN",
@@ -253,7 +253,7 @@
      "label": "12/7 (월)",
      "label_en": "Mon 12/7",
      "dep": "00:16",
-     "arr": "04:50",
+     "arr": "04:40",
      "sched_dep_eff": "01:20",
      "sched_arr_eff": "05:20",
      "kind": "inflight",
@@ -261,14 +261,6 @@
      "delay": 0,
      "confirmed": true,
      "board": {
-      "doha": {
-       "status": "Scheduled",
-       "statusCode": "SH",
-       "sched": "04:50",
-       "est": "04:01",
-       "other": "ICN",
-       "source": "HIA"
-      },
       "korea": {
        "status": "Departure",
        "sched": "0020",
@@ -278,7 +270,6 @@
       }
      },
      "delay_dep": 0,
-     "delay_arr": 0,
      "board_ok": true
     },
     {
@@ -375,14 +366,6 @@
    ],
    "position": null,
    "board": {
-    "doha": {
-     "status": "Scheduled",
-     "statusCode": "SH",
-     "sched": "04:50",
-     "est": "04:01",
-     "other": "ICN",
-     "source": "HIA"
-    },
     "korea": {
      "status": "Departure",
      "sched": "0020",
@@ -573,7 +556,7 @@
   ]
  },
  "boards": {
-  "checked_at_utc": "2026-12-06T21:37:06+00:00",
+  "checked_at_utc": "2026-12-06T21:52:06+00:00",
   "hamad": {
    "ok": true,
    "departures": {
@@ -599,72 +582,23 @@
      "other": "ICN"
     },
     "QR858@2026-12-07": {
-     "status": "Go to Gate",
-     "statusCode": "GO",
+     "status": "Check In Open",
+     "statusCode": "CO",
      "sched": "02:15",
      "est": "02:15",
      "other": "ICN"
     }
    },
-   "arrivals": {
-    "QR859@2026-12-04": {
-     "status": "All Bags Delivered",
-     "statusCode": "ABD",
-     "sched": "04:50",
-     "est": "04:54",
-     "other": "ICN"
-    },
-    "QR863@2026-12-04": {
-     "status": "All Bags Delivered",
-     "statusCode": "ABD",
-     "sched": "23:00",
-     "est": "23:25",
-     "other": "ICN"
-    },
-    "QR859@2026-12-05": {
-     "status": "All Bags Delivered",
-     "statusCode": "ABD",
-     "sched": "04:50",
-     "est": "05:15",
-     "other": "ICN"
-    },
-    "QR859@2026-12-06": {
-     "status": "All Bags Delivered",
-     "statusCode": "ABD",
-     "sched": "04:50",
-     "est": "04:57",
-     "other": "ICN"
-    },
-    "QR859@2026-12-07": {
-     "status": "Scheduled",
-     "statusCode": "SH",
-     "sched": "04:50",
-     "est": "04:01",
-     "other": "ICN"
-    }
-   }
+   "arrivals": {}
   },
   "icn": {
    "ok": true,
-   "arrivals": {
-    "QR858@2026-12-06": {
-     "status": "Arrived",
-     "sched": "1715",
-     "est": "1730",
-     "airport": "DOH"
-    }
-   },
+   "arrivals": {},
    "departures": {
     "QR859@2026-12-07": {
      "status": "Departure",
      "sched": "0020",
      "est": "0016",
-     "airport": "DOH"
-    },
-    "QR859@2026-12-06": {
-     "status": "Departure",
-     "sched": "0020",
-     "est": "0017",
      "airport": "DOH"
     }
    }
@@ -680,7 +614,7 @@
   }
  },
  "integrity": {
-  "checked_at_utc": "2026-12-06T21:42:42+00:00",
+  "checked_at_utc": "2026-12-06T21:57:47+00:00",
   "flags": [],
   "material": false
  }
