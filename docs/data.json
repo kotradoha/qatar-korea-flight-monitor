@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2026-12-07T04:22:08+00:00",
- "generated_at_doha": "2026-12-07 07:22",
- "generated_at_seoul": "2026-12-07 13:22",
+ "generated_at_utc": "2026-12-07T04:37:06+00:00",
+ "generated_at_doha": "2026-12-07 07:37",
+ "generated_at_seoul": "2026-12-07 13:37",
  "degraded": false,
  "fetch_health": {
   "ok": 79,
@@ -16,7 +16,7 @@
   "warning_stated": true,
   "advisories": [],
   "source": "https://safeairspace.net/qatar/",
-  "checked_at_utc": "2026-12-07T04:22:11+00:00",
+  "checked_at_utc": "2026-12-07T04:37:11+00:00",
   "ok": true,
   "level": "caution",
   "cancel_recent": 0,
@@ -24,17 +24,7 @@
   "status": "caution",
   "override": null
  },
- "alerts": [
-  {
-   "flight": "QR858",
-   "date": "2026-12-07",
-   "type": "delay",
-   "dep": 21,
-   "arr": 0,
-   "minutes": 21,
-   "state": "expected"
-  }
- ],
+ "alerts": [],
  "travel_updates": [],
  "qr_notices": [],
  "news_notices": [],
@@ -88,15 +78,33 @@
      "label": "12/7 (월)",
      "label_en": "Mon 12/7",
      "dep": "02:36",
-     "arr": "17:00",
+     "arr": "17:15",
      "sched_dep_eff": "03:30",
      "sched_arr_eff": "18:30",
      "kind": "inflight",
      "cls": "good",
-     "delay": 21,
+     "delay": 0,
      "confirmed": true,
-     "delay_dep": 21,
-     "delay_arr": 0
+     "delay_dep": 0,
+     "delay_arr": 0,
+     "board": {
+      "doha": {
+       "status": "Departed",
+       "statusCode": "DP",
+       "sched": "02:15",
+       "est": "02:36",
+       "other": "ICN",
+       "source": "HIA"
+      },
+      "korea": {
+       "status": "",
+       "sched": "1715",
+       "est": "1718",
+       "airport": "DOH",
+       "source": "ICN"
+      }
+     },
+     "board_ok": true
     },
     {
      "date": "2026-12-08",
@@ -109,7 +117,19 @@
      "kind": "sched",
      "cls": "good",
      "delay": 0,
-     "confirmed": true
+     "confirmed": true,
+     "board": {
+      "doha": {
+       "status": "Scheduled",
+       "statusCode": "SH",
+       "sched": "02:15",
+       "est": "02:15",
+       "other": "ICN",
+       "source": "HIA"
+      }
+     },
+     "delay_dep": 0,
+     "board_ok": true
     },
     {
      "date": "2026-12-09",
@@ -191,6 +211,23 @@
     }
    ],
    "position": null,
+   "board": {
+    "doha": {
+     "status": "Departed",
+     "statusCode": "DP",
+     "sched": "02:15",
+     "est": "02:36",
+     "other": "ICN",
+     "source": "HIA"
+    },
+    "korea": {
+     "status": "",
+     "sched": "1715",
+     "est": "1718",
+     "airport": "DOH",
+     "source": "ICN"
+    }
+   },
    "last_done": {
     "date": "2026-12-06",
     "label": "12/6 (일)",
@@ -571,10 +608,46 @@
   ]
  },
  "boards": {
-  "checked_at_utc": "2026-12-07T04:22:08+00:00",
+  "checked_at_utc": "2026-12-07T04:37:06+00:00",
   "hamad": {
    "ok": true,
-   "departures": {},
+   "departures": {
+    "QR858@2026-12-04": {
+     "status": "Departed",
+     "statusCode": "DP",
+     "sched": "02:15",
+     "est": "02:24",
+     "other": "ICN"
+    },
+    "QR858@2026-12-05": {
+     "status": "Departed",
+     "statusCode": "DP",
+     "sched": "02:15",
+     "est": "02:19",
+     "other": "ICN"
+    },
+    "QR858@2026-12-06": {
+     "status": "Departed",
+     "statusCode": "DP",
+     "sched": "02:15",
+     "est": "02:23",
+     "other": "ICN"
+    },
+    "QR858@2026-12-07": {
+     "status": "Departed",
+     "statusCode": "DP",
+     "sched": "02:15",
+     "est": "02:36",
+     "other": "ICN"
+    },
+    "QR858@2026-12-08": {
+     "status": "Scheduled",
+     "statusCode": "SH",
+     "sched": "02:15",
+     "est": "02:15",
+     "other": "ICN"
+    }
+   },
    "arrivals": {
     "QR859@2026-12-04": {
      "status": "All Bags Delivered",
@@ -622,7 +695,14 @@
   },
   "icn": {
    "ok": true,
-   "arrivals": {},
+   "arrivals": {
+    "QR858@2026-12-07": {
+     "status": "",
+     "sched": "1715",
+     "est": "1718",
+     "airport": "DOH"
+    }
+   },
    "departures": {
     "QR859@2026-12-07": {
      "status": "Departure",
@@ -647,7 +727,7 @@
   }
  },
  "integrity": {
-  "checked_at_utc": "2026-12-07T04:27:43+00:00",
+  "checked_at_utc": "2026-12-07T04:42:36+00:00",
   "flags": [],
   "material": false
  }
