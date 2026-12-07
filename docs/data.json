@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2026-12-07T02:52:07+00:00",
- "generated_at_doha": "2026-12-07 05:52",
- "generated_at_seoul": "2026-12-07 11:52",
+ "generated_at_utc": "2026-12-07T03:07:06+00:00",
+ "generated_at_doha": "2026-12-07 06:07",
+ "generated_at_seoul": "2026-12-07 12:07",
  "degraded": false,
  "fetch_health": {
   "ok": 79,
@@ -16,7 +16,7 @@
   "warning_stated": true,
   "advisories": [],
   "source": "https://safeairspace.net/qatar/",
-  "checked_at_utc": "2026-12-07T02:52:34+00:00",
+  "checked_at_utc": "2026-12-07T03:07:33+00:00",
   "ok": true,
   "level": "caution",
   "cancel_recent": 0,
@@ -24,17 +24,7 @@
   "status": "caution",
   "override": null
  },
- "alerts": [
-  {
-   "flight": "QR858",
-   "date": "2026-12-07",
-   "type": "delay",
-   "dep": 21,
-   "arr": 0,
-   "minutes": 21,
-   "state": "expected"
-  }
- ],
+ "alerts": [],
  "travel_updates": [],
  "qr_notices": [],
  "news_notices": [],
@@ -93,10 +83,21 @@
      "sched_arr_eff": "18:30",
      "kind": "inflight",
      "cls": "good",
-     "delay": 21,
+     "delay": 0,
      "confirmed": true,
-     "delay_dep": 21,
-     "delay_arr": 0
+     "delay_dep": 0,
+     "delay_arr": 0,
+     "board": {
+      "doha": {
+       "status": "Departed",
+       "statusCode": "DP",
+       "sched": "02:15",
+       "est": "02:36",
+       "other": "ICN",
+       "source": "HIA"
+      }
+     },
+     "board_ok": true
     },
     {
      "date": "2026-12-08",
@@ -109,7 +110,19 @@
      "kind": "sched",
      "cls": "good",
      "delay": 0,
-     "confirmed": true
+     "confirmed": true,
+     "board": {
+      "doha": {
+       "status": "Scheduled",
+       "statusCode": "SH",
+       "sched": "02:15",
+       "est": "02:15",
+       "other": "ICN",
+       "source": "HIA"
+      }
+     },
+     "delay_dep": 0,
+     "board_ok": true
     },
     {
      "date": "2026-12-09",
@@ -191,6 +204,16 @@
     }
    ],
    "position": null,
+   "board": {
+    "doha": {
+     "status": "Departed",
+     "statusCode": "DP",
+     "sched": "02:15",
+     "est": "02:36",
+     "other": "ICN",
+     "source": "HIA"
+    }
+   },
    "last_done": {
     "date": "2026-12-06",
     "label": "12/6 (일)",
@@ -231,13 +254,25 @@
      "label": "12/7 (월)",
      "label_en": "Mon 12/7",
      "dep": "00:16",
-     "arr": "04:56",
+     "arr": "04:57",
      "sched_dep_eff": "01:20",
      "sched_arr_eff": "05:20",
      "kind": "landed",
      "cls": "good",
-     "delay": 6,
-     "confirmed": true
+     "delay": 0,
+     "confirmed": true,
+     "board": {
+      "doha": {
+       "status": "Last Bag",
+       "statusCode": "LB",
+       "sched": "04:50",
+       "est": "04:57",
+       "other": "ICN",
+       "source": "HIA"
+      }
+     },
+     "delay_arr": 0,
+     "board_ok": true
     },
     {
      "date": "2026-12-08",
@@ -250,7 +285,19 @@
      "kind": "sched",
      "cls": "good",
      "delay": 0,
-     "confirmed": true
+     "confirmed": true,
+     "board": {
+      "doha": {
+       "status": "Scheduled",
+       "statusCode": "SH",
+       "sched": "04:50",
+       "est": "04:50",
+       "other": "ICN",
+       "source": "HIA"
+      }
+     },
+     "delay_arr": 0,
+     "board_ok": true
     },
     {
      "date": "2026-12-09",
@@ -332,15 +379,26 @@
     }
    ],
    "position": null,
+   "board": {
+    "doha": {
+     "status": "Last Bag",
+     "statusCode": "LB",
+     "sched": "04:50",
+     "est": "04:57",
+     "other": "ICN",
+     "source": "HIA"
+    }
+   },
    "last_done": {
     "date": "2026-12-07",
     "label": "12/7 (월)",
     "label_en": "Mon 12/7",
     "dep": "00:16",
-    "arr": "04:56",
+    "arr": "04:57",
     "kind": "landed",
     "cls": "good",
-    "delay": 6,
+    "delay": 0,
+    "delay_arr": 0,
     "confirmed": true
    }
   },
@@ -508,13 +566,102 @@
     "expected": "03:30",
     "observed": "02:15",
     "from": "2026-12-07"
+   },
+   {
+    "flight": "QR859",
+    "field": "dep",
+    "expected": "01:20",
+    "observed": "00:20",
+    "from": "2026-12-08",
+    "source": "ICN"
    }
   ]
  },
  "boards": {
-  "checked_at_utc": "2026-12-07T02:52:07+00:00",
+  "checked_at_utc": "2026-12-07T03:07:06+00:00",
   "hamad": {
-   "ok": false
+   "ok": true,
+   "departures": {
+    "QR858@2026-12-04": {
+     "status": "Departed",
+     "statusCode": "DP",
+     "sched": "02:15",
+     "est": "02:24",
+     "other": "ICN"
+    },
+    "QR858@2026-12-05": {
+     "status": "Departed",
+     "statusCode": "DP",
+     "sched": "02:15",
+     "est": "02:19",
+     "other": "ICN"
+    },
+    "QR858@2026-12-06": {
+     "status": "Departed",
+     "statusCode": "DP",
+     "sched": "02:15",
+     "est": "02:23",
+     "other": "ICN"
+    },
+    "QR858@2026-12-07": {
+     "status": "Departed",
+     "statusCode": "DP",
+     "sched": "02:15",
+     "est": "02:36",
+     "other": "ICN"
+    },
+    "QR858@2026-12-08": {
+     "status": "Scheduled",
+     "statusCode": "SH",
+     "sched": "02:15",
+     "est": "02:15",
+     "other": "ICN"
+    }
+   },
+   "arrivals": {
+    "QR859@2026-12-04": {
+     "status": "All Bags Delivered",
+     "statusCode": "ABD",
+     "sched": "04:50",
+     "est": "04:54",
+     "other": "ICN"
+    },
+    "QR863@2026-12-04": {
+     "status": "All Bags Delivered",
+     "statusCode": "ABD",
+     "sched": "23:00",
+     "est": "23:25",
+     "other": "ICN"
+    },
+    "QR859@2026-12-05": {
+     "status": "All Bags Delivered",
+     "statusCode": "ABD",
+     "sched": "04:50",
+     "est": "05:15",
+     "other": "ICN"
+    },
+    "QR859@2026-12-06": {
+     "status": "All Bags Delivered",
+     "statusCode": "ABD",
+     "sched": "04:50",
+     "est": "04:57",
+     "other": "ICN"
+    },
+    "QR859@2026-12-07": {
+     "status": "Last Bag",
+     "statusCode": "LB",
+     "sched": "04:50",
+     "est": "04:57",
+     "other": "ICN"
+    },
+    "QR859@2026-12-08": {
+     "status": "Scheduled",
+     "statusCode": "SH",
+     "sched": "04:50",
+     "est": "04:50",
+     "other": "ICN"
+    }
+   }
   },
   "icn": {
    "ok": false
@@ -522,15 +669,19 @@
  },
  "icn_future": {
   "QR858": {
+   "2026-12-08": "17:15",
    "2026-12-10": "17:15",
-   "2026-12-12": "17:15"
+   "2026-12-13": "17:15"
   },
   "QR859": {
-   "2026-12-12": "00:20"
+   "2026-12-08": "00:20",
+   "2026-12-09": "00:20",
+   "2026-12-12": "00:20",
+   "2026-12-13": "00:20"
   }
  },
  "integrity": {
-  "checked_at_utc": "2026-12-07T02:57:46+00:00",
+  "checked_at_utc": "2026-12-07T03:14:42+00:00",
   "flags": [],
   "material": false
  }
