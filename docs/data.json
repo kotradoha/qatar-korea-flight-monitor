@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2026-12-07T15:52:07+00:00",
- "generated_at_doha": "2026-12-07 18:52",
- "generated_at_seoul": "2026-12-08 00:52",
+ "generated_at_utc": "2026-12-07T16:07:07+00:00",
+ "generated_at_doha": "2026-12-07 19:07",
+ "generated_at_seoul": "2026-12-08 01:07",
  "degraded": false,
  "fetch_health": {
   "ok": 81,
@@ -16,7 +16,7 @@
   "warning_stated": true,
   "advisories": [],
   "source": "https://safeairspace.net/qatar/",
-  "checked_at_utc": "2026-12-07T15:52:26+00:00",
+  "checked_at_utc": "2026-12-07T16:07:14+00:00",
   "ok": true,
   "level": "caution",
   "cancel_recent": 0,
@@ -69,19 +69,11 @@
      "sched_arr_eff": "18:30",
      "kind": "landed",
      "cls": "good",
-     "delay": 0,
+     "delay": 21,
      "confirmed": true,
-     "delay_dep": 0,
+     "delay_dep": 21,
      "delay_arr": 0,
      "board": {
-      "doha": {
-       "status": "Departed",
-       "statusCode": "DP",
-       "sched": "02:15",
-       "est": "02:36",
-       "other": "ICN",
-       "source": "HIA"
-      },
       "korea": {
        "status": "Arrived",
        "sched": "1715",
@@ -105,14 +97,6 @@
      "delay": 0,
      "confirmed": true,
      "board": {
-      "doha": {
-       "status": "Scheduled",
-       "statusCode": "SH",
-       "sched": "02:15",
-       "est": "02:15",
-       "other": "ICN",
-       "source": "HIA"
-      },
       "korea": {
        "status": "",
        "sched": "1715",
@@ -121,7 +105,6 @@
        "source": "ICN"
       }
      },
-     "delay_dep": 0,
      "delay_arr": 0,
      "board_ok": true
     },
@@ -206,14 +189,6 @@
    ],
    "position": null,
    "board": {
-    "doha": {
-     "status": "Departed",
-     "statusCode": "DP",
-     "sched": "02:15",
-     "est": "02:36",
-     "other": "ICN",
-     "source": "HIA"
-    },
     "korea": {
      "status": "Arrived",
      "sched": "1715",
@@ -230,8 +205,8 @@
     "arr": "17:25",
     "kind": "landed",
     "cls": "good",
-    "delay": 0,
-    "delay_dep": 0,
+    "delay": 21,
+    "delay_dep": 21,
     "delay_arr": 0,
     "confirmed": true
    }
@@ -624,46 +599,10 @@
   ]
  },
  "boards": {
-  "checked_at_utc": "2026-12-07T15:52:07+00:00",
+  "checked_at_utc": "2026-12-07T16:07:07+00:00",
   "hamad": {
    "ok": true,
-   "departures": {
-    "QR858@2026-12-04": {
-     "status": "Departed",
-     "statusCode": "DP",
-     "sched": "02:15",
-     "est": "02:24",
-     "other": "ICN"
-    },
-    "QR858@2026-12-05": {
-     "status": "Departed",
-     "statusCode": "DP",
-     "sched": "02:15",
-     "est": "02:19",
-     "other": "ICN"
-    },
-    "QR858@2026-12-06": {
-     "status": "Departed",
-     "statusCode": "DP",
-     "sched": "02:15",
-     "est": "02:23",
-     "other": "ICN"
-    },
-    "QR858@2026-12-07": {
-     "status": "Departed",
-     "statusCode": "DP",
-     "sched": "02:15",
-     "est": "02:36",
-     "other": "ICN"
-    },
-    "QR858@2026-12-08": {
-     "status": "Scheduled",
-     "statusCode": "SH",
-     "sched": "02:15",
-     "est": "02:15",
-     "other": "ICN"
-    }
-   },
+   "departures": {},
    "arrivals": {
     "QR859@2026-12-04": {
      "status": "All Bags Delivered",
@@ -765,7 +704,7 @@
   }
  },
  "integrity": {
-  "checked_at_utc": "2026-12-07T15:57:55+00:00",
+  "checked_at_utc": "2026-12-07T16:12:12+00:00",
   "flags": [],
   "material": false
  }
