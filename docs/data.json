@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2026-12-09T16:37:08+00:00",
- "generated_at_doha": "2026-12-09 19:37",
- "generated_at_seoul": "2026-12-10 01:37",
+ "generated_at_utc": "2026-12-09T16:52:32+00:00",
+ "generated_at_doha": "2026-12-09 19:52",
+ "generated_at_seoul": "2026-12-10 01:52",
  "degraded": false,
  "fetch_health": {
   "ok": 81,
@@ -16,7 +16,7 @@
   "warning_stated": true,
   "advisories": [],
   "source": "https://safeairspace.net/qatar/",
-  "checked_at_utc": "2026-12-09T16:37:25+00:00",
+  "checked_at_utc": "2026-12-09T16:53:01+00:00",
   "ok": true,
   "level": "caution",
   "cancel_recent": 0,
@@ -24,7 +24,17 @@
   "status": "caution",
   "override": null
  },
- "alerts": [],
+ "alerts": [
+  {
+   "flight": "QR859",
+   "date": "2026-12-10",
+   "type": "delay",
+   "dep": 0,
+   "arr": 27,
+   "minutes": 27,
+   "state": "expected"
+  }
+ ],
  "travel_updates": [],
  "qr_notices": [],
  "news_notices": [],
@@ -301,16 +311,16 @@
      "sched_arr_eff": "04:50",
      "kind": "inflight",
      "cls": "good",
-     "delay": 0,
+     "delay": 27,
      "confirmed": true,
      "delay_dep": 0,
-     "delay_arr": 0,
+     "delay_arr": 27,
      "board": {
       "doha": {
        "status": "Scheduled",
        "statusCode": "SH",
        "sched": "04:50",
-       "est": "04:49",
+       "est": "05:17",
        "other": "ICN",
        "source": "HIA"
       },
@@ -422,7 +432,7 @@
      "status": "Scheduled",
      "statusCode": "SH",
      "sched": "04:50",
-     "est": "04:49",
+     "est": "05:17",
      "other": "ICN",
      "source": "HIA"
     },
@@ -646,7 +656,7 @@
   ]
  },
  "boards": {
-  "checked_at_utc": "2026-12-09T16:37:08+00:00",
+  "checked_at_utc": "2026-12-09T16:52:32+00:00",
   "hamad": {
    "ok": true,
    "departures": {
@@ -726,7 +736,7 @@
      "status": "Scheduled",
      "statusCode": "SH",
      "sched": "04:50",
-     "est": "04:49",
+     "est": "05:17",
      "other": "ICN"
     }
    }
@@ -788,7 +798,7 @@
   }
  },
  "integrity": {
-  "checked_at_utc": "2026-12-09T16:42:30+00:00",
+  "checked_at_utc": "2026-12-09T16:58:12+00:00",
   "flags": [],
   "material": false
  }
