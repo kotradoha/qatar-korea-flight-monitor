@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2026-12-11T20:22:07+00:00",
- "generated_at_doha": "2026-12-11 23:22",
- "generated_at_seoul": "2026-12-12 05:22",
+ "generated_at_utc": "2026-12-11T20:37:07+00:00",
+ "generated_at_doha": "2026-12-11 23:37",
+ "generated_at_seoul": "2026-12-12 05:37",
  "degraded": false,
  "fetch_health": {
   "ok": 81,
@@ -16,7 +16,7 @@
   "warning_stated": true,
   "advisories": [],
   "source": "https://safeairspace.net/qatar/",
-  "checked_at_utc": "2026-12-11T20:22:31+00:00",
+  "checked_at_utc": "2026-12-11T20:37:15+00:00",
   "ok": true,
   "level": "caution",
   "cancel_recent": 0,
@@ -106,8 +106,8 @@
      "confirmed": true,
      "board": {
       "doha": {
-       "status": "Scheduled",
-       "statusCode": "SH",
+       "status": "Check In Open",
+       "statusCode": "CO",
        "sched": "02:15",
        "est": "02:15",
        "other": "ICN",
@@ -698,7 +698,7 @@
   ]
  },
  "boards": {
-  "checked_at_utc": "2026-12-11T20:22:07+00:00",
+  "checked_at_utc": "2026-12-11T20:37:07+00:00",
   "hamad": {
    "ok": true,
    "departures": {
@@ -738,8 +738,8 @@
      "other": "ICN"
     },
     "QR858@2026-12-12": {
-     "status": "Scheduled",
-     "statusCode": "SH",
+     "status": "Check In Open",
+     "statusCode": "CO",
      "sched": "02:15",
      "est": "02:15",
      "other": "ICN"
@@ -858,7 +858,7 @@
   }
  },
  "integrity": {
-  "checked_at_utc": "2026-12-11T20:28:08+00:00",
+  "checked_at_utc": "2026-12-11T20:42:52+00:00",
   "flags": [],
   "material": false
  }
