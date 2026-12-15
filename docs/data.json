@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2026-12-15T16:37:11+00:00",
- "generated_at_doha": "2026-12-15 19:37",
- "generated_at_seoul": "2026-12-16 01:37",
+ "generated_at_utc": "2026-12-15T16:52:08+00:00",
+ "generated_at_doha": "2026-12-15 19:52",
+ "generated_at_seoul": "2026-12-16 01:52",
  "degraded": false,
  "fetch_health": {
   "ok": 81,
@@ -16,7 +16,7 @@
   "warning_stated": true,
   "advisories": [],
   "source": "https://safeairspace.net/qatar/",
-  "checked_at_utc": "2026-12-15T16:37:38+00:00",
+  "checked_at_utc": "2026-12-15T16:52:20+00:00",
   "ok": true,
   "level": "caution",
   "cancel_recent": 0,
@@ -262,15 +262,15 @@
      "date": "2026-12-15",
      "label": "12/15 (화)",
      "label_en": "Tue 12/15",
-     "dep": "00:25",
+     "dep": "00:26",
      "arr": "05:13",
      "sched_dep_eff": "01:20",
      "sched_arr_eff": "05:20",
      "kind": "landed",
      "cls": "good",
-     "delay": 5,
+     "delay": 0,
      "confirmed": true,
-     "delay_dep": 5,
+     "delay_dep": 0,
      "delay_arr": 0,
      "board": {
       "doha": {
@@ -280,6 +280,13 @@
        "est": "05:13",
        "other": "ICN",
        "source": "HIA"
+      },
+      "korea": {
+       "status": "Departure",
+       "sched": "0020",
+       "est": "0026",
+       "airport": "DOH",
+       "source": "ICN"
       }
      },
      "board_ok": true
@@ -306,13 +313,6 @@
        "est": "05:09",
        "other": "ICN",
        "source": "HIA"
-      },
-      "korea": {
-       "status": "Departure",
-       "sched": "0020",
-       "est": "0018",
-       "airport": "DOH",
-       "source": "ICN"
       }
      },
      "board_ok": true
@@ -418,25 +418,18 @@
      "est": "05:09",
      "other": "ICN",
      "source": "HIA"
-    },
-    "korea": {
-     "status": "Departure",
-     "sched": "0020",
-     "est": "0018",
-     "airport": "DOH",
-     "source": "ICN"
     }
    },
    "last_done": {
     "date": "2026-12-15",
     "label": "12/15 (화)",
     "label_en": "Tue 12/15",
-    "dep": "00:25",
+    "dep": "00:26",
     "arr": "05:13",
     "kind": "landed",
     "cls": "good",
-    "delay": 5,
-    "delay_dep": 5,
+    "delay": 0,
+    "delay_dep": 0,
     "delay_arr": 0,
     "confirmed": true
    }
@@ -617,7 +610,7 @@
   ]
  },
  "boards": {
-  "checked_at_utc": "2026-12-15T16:37:11+00:00",
+  "checked_at_utc": "2026-12-15T16:52:08+00:00",
   "hamad": {
    "ok": true,
    "departures": {
@@ -712,10 +705,10 @@
     }
    },
    "departures": {
-    "QR859@2026-12-16": {
+    "QR859@2026-12-15": {
      "status": "Departure",
      "sched": "0020",
-     "est": "0018",
+     "est": "0026",
      "airport": "DOH"
     }
    }
@@ -745,7 +738,7 @@
   }
  },
  "integrity": {
-  "checked_at_utc": "2026-12-15T16:42:59+00:00",
+  "checked_at_utc": "2026-12-15T16:57:49+00:00",
   "flags": [],
   "material": false
  }
