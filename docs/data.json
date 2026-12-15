@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2026-12-15T15:07:07+00:00",
- "generated_at_doha": "2026-12-15 18:07",
- "generated_at_seoul": "2026-12-16 00:07",
+ "generated_at_utc": "2026-12-15T15:22:08+00:00",
+ "generated_at_doha": "2026-12-15 18:22",
+ "generated_at_seoul": "2026-12-16 00:22",
  "degraded": false,
  "fetch_health": {
   "ok": 81,
@@ -16,7 +16,7 @@
   "warning_stated": true,
   "advisories": [],
   "source": "https://safeairspace.net/qatar/",
-  "checked_at_utc": "2026-12-15T15:07:15+00:00",
+  "checked_at_utc": "2026-12-15T15:22:21+00:00",
   "ok": true,
   "level": "caution",
   "cancel_recent": 0,
@@ -253,8 +253,9 @@
    "note": "매일 운항",
    "note_en": "Daily",
    "badge": {
-    "state": "good",
-    "kind": "normal"
+    "state": "warn",
+    "kind": "delayed",
+    "delay": 22
    },
    "days": [
     {
@@ -294,11 +295,11 @@
      "date": "2026-12-16",
      "label": "12/16 (수)",
      "label_en": "Wed 12/16",
-     "dep": "00:20",
+     "dep": "00:18",
      "arr": "04:50",
      "sched_dep_eff": "00:20",
      "sched_arr_eff": "04:50",
-     "kind": "sched",
+     "kind": "inflight",
      "cls": "good",
      "delay": 0,
      "confirmed": true,
@@ -312,6 +313,13 @@
        "est": "04:50",
        "other": "ICN",
        "source": "HIA"
+      },
+      "korea": {
+       "status": "Departure",
+       "sched": "0020",
+       "est": "0018",
+       "airport": "DOH",
+       "source": "ICN"
       }
      },
      "board_ok": true
@@ -417,6 +425,13 @@
      "est": "04:50",
      "other": "ICN",
      "source": "HIA"
+    },
+    "korea": {
+     "status": "Departure",
+     "sched": "0020",
+     "est": "0018",
+     "airport": "DOH",
+     "source": "ICN"
     }
    },
    "last_done": {
@@ -609,7 +624,7 @@
   ]
  },
  "boards": {
-  "checked_at_utc": "2026-12-15T15:07:07+00:00",
+  "checked_at_utc": "2026-12-15T15:22:08+00:00",
   "hamad": {
    "ok": true,
    "departures": {
@@ -704,6 +719,12 @@
     }
    },
    "departures": {
+    "QR859@2026-12-16": {
+     "status": "Departure",
+     "sched": "0020",
+     "est": "0018",
+     "airport": "DOH"
+    },
     "QR859@2026-12-15": {
      "status": "Departure",
      "sched": "0020",
@@ -737,7 +758,7 @@
   }
  },
  "integrity": {
-  "checked_at_utc": "2026-12-15T15:12:38+00:00",
+  "checked_at_utc": "2026-12-15T15:28:23+00:00",
   "flags": [],
   "material": false
  }
