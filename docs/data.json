@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2026-12-17T16:37:07+00:00",
- "generated_at_doha": "2026-12-17 19:37",
- "generated_at_seoul": "2026-12-18 01:37",
+ "generated_at_utc": "2026-12-17T16:52:07+00:00",
+ "generated_at_doha": "2026-12-17 19:52",
+ "generated_at_seoul": "2026-12-18 01:52",
  "degraded": false,
  "fetch_health": {
   "ok": 81,
@@ -16,7 +16,7 @@
   "warning_stated": true,
   "advisories": [],
   "source": "https://safeairspace.net/qatar/",
-  "checked_at_utc": "2026-12-17T16:37:24+00:00",
+  "checked_at_utc": "2026-12-17T16:52:13+00:00",
   "ok": true,
   "level": "caution",
   "cancel_recent": 0,
@@ -487,7 +487,7 @@
      "date": "2026-12-17",
      "label": "12/17 (목)",
      "label_en": "Thu 12/17",
-     "dep": "19:32",
+     "dep": "19:30",
      "arr": "익일 10:30",
      "sched_dep_eff": "20:25",
      "sched_arr_eff": "11:25",
@@ -497,17 +497,17 @@
      "confirmed": true,
      "board": {
       "doha": {
-       "status": "Departed",
-       "statusCode": "OB",
+       "status": "Gate Closed",
+       "statusCode": "GC",
        "sched": "19:30",
-       "est": "19:32",
+       "est": "19:30",
        "other": "ICN",
        "source": "HIA"
       },
       "korea": {
        "status": "",
        "sched": "1030",
-       "est": "0935",
+       "est": "0954",
        "airport": "DOH",
        "source": "ICN"
       }
@@ -546,17 +546,17 @@
    "position": null,
    "board": {
     "doha": {
-     "status": "Departed",
-     "statusCode": "OB",
+     "status": "Gate Closed",
+     "statusCode": "GC",
      "sched": "19:30",
-     "est": "19:32",
+     "est": "19:30",
      "other": "ICN",
      "source": "HIA"
     },
     "korea": {
      "status": "",
      "sched": "1030",
-     "est": "0935",
+     "est": "0954",
      "airport": "DOH",
      "source": "ICN"
     }
@@ -724,7 +724,7 @@
   ]
  },
  "boards": {
-  "checked_at_utc": "2026-12-17T16:37:07+00:00",
+  "checked_at_utc": "2026-12-17T16:52:07+00:00",
   "hamad": {
    "ok": true,
    "departures": {
@@ -757,10 +757,10 @@
      "other": "ICN"
     },
     "QR862@2026-12-17": {
-     "status": "Departed",
-     "statusCode": "OB",
+     "status": "Gate Closed",
+     "statusCode": "GC",
      "sched": "19:30",
-     "est": "19:32",
+     "est": "19:30",
      "other": "ICN"
     },
     "QR858@2026-12-18": {
@@ -822,7 +822,7 @@
     "QR862@2026-12-18": {
      "status": "",
      "sched": "1030",
-     "est": "0935",
+     "est": "0954",
      "airport": "DOH"
     },
     "QR858@2026-12-18": {
@@ -885,7 +885,7 @@
   }
  },
  "integrity": {
-  "checked_at_utc": "2026-12-17T16:42:52+00:00",
+  "checked_at_utc": "2026-12-17T16:57:53+00:00",
   "flags": [],
   "material": false
  }
