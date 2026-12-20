@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2026-12-20T23:15:02+00:00",
- "generated_at_doha": "2026-12-21 02:15",
- "generated_at_seoul": "2026-12-21 08:15",
+ "generated_at_utc": "2026-12-20T23:22:11+00:00",
+ "generated_at_doha": "2026-12-21 02:22",
+ "generated_at_seoul": "2026-12-21 08:22",
  "degraded": false,
  "fetch_health": {
   "ok": 79,
@@ -16,7 +16,7 @@
   "warning_stated": true,
   "advisories": [],
   "source": "https://safeairspace.net/qatar/",
-  "checked_at_utc": "2026-12-20T23:15:28+00:00",
+  "checked_at_utc": "2026-12-20T23:22:17+00:00",
   "ok": true,
   "level": "caution",
   "cancel_recent": 0,
@@ -76,25 +76,33 @@
      "date": "2026-12-21",
      "label": "12/21 (월)",
      "label_en": "Mon 12/21",
-     "dep": "02:15",
-     "arr": "16:37",
+     "dep": "02:25",
+     "arr": "17:15",
      "sched_dep_eff": "03:30",
      "sched_arr_eff": "18:30",
-     "kind": "sched",
+     "kind": "inflight",
      "cls": "good",
      "delay": 0,
      "confirmed": true,
      "board": {
       "doha": {
-       "status": "Gate Closed",
-       "statusCode": "GC",
+       "status": "Departed",
+       "statusCode": "OB",
        "sched": "02:15",
-       "est": "02:15",
+       "est": "02:25",
        "other": "ICN",
        "source": "HIA"
+      },
+      "korea": {
+       "status": "",
+       "sched": "1715",
+       "est": "1611",
+       "airport": "DOH",
+       "source": "ICN"
       }
      },
      "delay_dep": 0,
+     "delay_arr": 0,
      "board_ok": true
     },
     {
@@ -192,12 +200,19 @@
    "position": null,
    "board": {
     "doha": {
-     "status": "Gate Closed",
-     "statusCode": "GC",
+     "status": "Departed",
+     "statusCode": "OB",
      "sched": "02:15",
-     "est": "02:15",
+     "est": "02:25",
      "other": "ICN",
      "source": "HIA"
+    },
+    "korea": {
+     "status": "",
+     "sched": "1715",
+     "est": "1611",
+     "airport": "DOH",
+     "source": "ICN"
     }
    },
    "last_done": {
@@ -259,9 +274,9 @@
      "sched_arr_eff": "05:20",
      "kind": "inflight",
      "cls": "good",
-     "delay": 9,
+     "delay": 0,
      "confirmed": true,
-     "delay_dep": 9,
+     "delay_dep": 0,
      "delay_arr": 0,
      "board": {
       "doha": {
@@ -271,6 +286,13 @@
        "est": "04:55",
        "other": "ICN",
        "source": "HIA"
+      },
+      "korea": {
+       "status": "Departure",
+       "sched": "0020",
+       "est": "0029",
+       "airport": "DOH",
+       "source": "ICN"
       }
      },
      "board_ok": true
@@ -376,6 +398,13 @@
      "est": "04:55",
      "other": "ICN",
      "source": "HIA"
+    },
+    "korea": {
+     "status": "Departure",
+     "sched": "0020",
+     "est": "0029",
+     "airport": "DOH",
+     "source": "ICN"
     }
    },
    "last_done": {
@@ -568,7 +597,7 @@
   ]
  },
  "boards": {
-  "checked_at_utc": "2026-12-20T23:15:02+00:00",
+  "checked_at_utc": "2026-12-20T23:22:11+00:00",
   "hamad": {
    "ok": true,
    "departures": {
@@ -594,10 +623,10 @@
      "other": "ICN"
     },
     "QR858@2026-12-21": {
-     "status": "Gate Closed",
-     "statusCode": "GC",
+     "status": "Departed",
+     "statusCode": "OB",
      "sched": "02:15",
-     "est": "02:15",
+     "est": "02:25",
      "other": "ICN"
     }
    },
@@ -640,7 +669,35 @@
    }
   },
   "icn": {
-   "ok": false
+   "ok": true,
+   "arrivals": {
+    "QR858@2026-12-21": {
+     "status": "",
+     "sched": "1715",
+     "est": "1611",
+     "airport": "DOH"
+    },
+    "QR858@2026-12-20": {
+     "status": "Arrived",
+     "sched": "1715",
+     "est": "1723",
+     "airport": "DOH"
+    }
+   },
+   "departures": {
+    "QR859@2026-12-21": {
+     "status": "Departure",
+     "sched": "0020",
+     "est": "0029",
+     "airport": "DOH"
+    },
+    "QR859@2026-12-20": {
+     "status": "Departure",
+     "sched": "0020",
+     "est": "0014",
+     "airport": "DOH"
+    }
+   }
   }
  },
  "icn_future": {
@@ -667,7 +724,7 @@
   }
  },
  "integrity": {
-  "checked_at_utc": "2026-12-20T23:21:14+00:00",
+  "checked_at_utc": "2026-12-20T23:27:31+00:00",
   "flags": [],
   "material": false
  }
