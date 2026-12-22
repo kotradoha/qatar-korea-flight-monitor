@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2026-12-22T05:37:11+00:00",
- "generated_at_doha": "2026-12-22 08:37",
- "generated_at_seoul": "2026-12-22 14:37",
+ "generated_at_utc": "2026-12-22T05:52:12+00:00",
+ "generated_at_doha": "2026-12-22 08:52",
+ "generated_at_seoul": "2026-12-22 14:52",
  "degraded": false,
  "fetch_health": {
   "ok": 80,
@@ -16,7 +16,7 @@
   "warning_stated": true,
   "advisories": [],
   "source": "https://safeairspace.net/qatar/",
-  "checked_at_utc": "2026-12-22T05:37:37+00:00",
+  "checked_at_utc": "2026-12-22T05:52:39+00:00",
   "ok": true,
   "level": "caution",
   "cancel_recent": 0,
@@ -268,16 +268,24 @@
      "label": "12/22 (화)",
      "label_en": "Tue 12/22",
      "dep": "00:13",
-     "arr": "05:10",
+     "arr": "05:03",
      "sched_dep_eff": "01:20",
      "sched_arr_eff": "05:20",
      "kind": "landed",
      "cls": "good",
-     "delay": 20,
+     "delay": 0,
      "confirmed": true,
      "delay_dep": 0,
-     "delay_arr": 20,
+     "delay_arr": 0,
      "board": {
+      "doha": {
+       "status": "Last Bag",
+       "statusCode": "LB",
+       "sched": "04:50",
+       "est": "05:03",
+       "other": "ICN",
+       "source": "HIA"
+      },
       "korea": {
        "status": "Departure",
        "sched": "0020",
@@ -299,7 +307,19 @@
      "kind": "sched",
      "cls": "good",
      "delay": 0,
-     "confirmed": true
+     "confirmed": true,
+     "board": {
+      "doha": {
+       "status": "Scheduled",
+       "statusCode": "SH",
+       "sched": "04:50",
+       "est": "04:50",
+       "other": "ICN",
+       "source": "HIA"
+      }
+     },
+     "delay_arr": 0,
+     "board_ok": true
     },
     {
      "date": "2026-12-24",
@@ -382,6 +402,14 @@
    ],
    "position": null,
    "board": {
+    "doha": {
+     "status": "Last Bag",
+     "statusCode": "LB",
+     "sched": "04:50",
+     "est": "05:03",
+     "other": "ICN",
+     "source": "HIA"
+    },
     "korea": {
      "status": "Departure",
      "sched": "0020",
@@ -395,12 +423,12 @@
     "label": "12/22 (화)",
     "label_en": "Tue 12/22",
     "dep": "00:13",
-    "arr": "05:10",
+    "arr": "05:03",
     "kind": "landed",
     "cls": "good",
-    "delay": 20,
+    "delay": 0,
     "delay_dep": 0,
-    "delay_arr": 20,
+    "delay_arr": 0,
     "confirmed": true
    }
   },
@@ -580,7 +608,7 @@
   ]
  },
  "boards": {
-  "checked_at_utc": "2026-12-22T05:37:11+00:00",
+  "checked_at_utc": "2026-12-22T05:52:12+00:00",
   "hamad": {
    "ok": true,
    "departures": {
@@ -620,7 +648,43 @@
      "other": "ICN"
     }
    },
-   "arrivals": {}
+   "arrivals": {
+    "QR859@2026-12-19": {
+     "status": "All Bags Delivered",
+     "statusCode": "ABD",
+     "sched": "04:50",
+     "est": "04:41",
+     "other": "ICN"
+    },
+    "QR859@2026-12-20": {
+     "status": "All Bags Delivered",
+     "statusCode": "ABD",
+     "sched": "04:50",
+     "est": "05:33",
+     "other": "ICN"
+    },
+    "QR859@2026-12-21": {
+     "status": "All Bags Delivered",
+     "statusCode": "ABD",
+     "sched": "04:50",
+     "est": "05:38",
+     "other": "ICN"
+    },
+    "QR859@2026-12-22": {
+     "status": "Last Bag",
+     "statusCode": "LB",
+     "sched": "04:50",
+     "est": "05:03",
+     "other": "ICN"
+    },
+    "QR859@2026-12-23": {
+     "status": "Scheduled",
+     "statusCode": "SH",
+     "sched": "04:50",
+     "est": "04:50",
+     "other": "ICN"
+    }
+   }
   },
   "icn": {
    "ok": true,
@@ -643,12 +707,6 @@
      "status": "Departure",
      "sched": "0020",
      "est": "0013",
-     "airport": "DOH"
-    },
-    "QR859@2026-12-21": {
-     "status": "Departure",
-     "sched": "0020",
-     "est": "0029",
      "airport": "DOH"
     }
    }
@@ -679,7 +737,7 @@
   }
  },
  "integrity": {
-  "checked_at_utc": "2026-12-22T05:43:05+00:00",
+  "checked_at_utc": "2026-12-22T05:58:25+00:00",
   "flags": [],
   "material": false
  }
