@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2026-12-22T10:37:12+00:00",
- "generated_at_doha": "2026-12-22 13:37",
- "generated_at_seoul": "2026-12-22 19:37",
+ "generated_at_utc": "2026-12-22T10:52:11+00:00",
+ "generated_at_doha": "2026-12-22 13:52",
+ "generated_at_seoul": "2026-12-22 19:52",
  "degraded": false,
  "fetch_health": {
   "ok": 80,
@@ -16,7 +16,7 @@
   "warning_stated": true,
   "advisories": [],
   "source": "https://safeairspace.net/qatar/",
-  "checked_at_utc": "2026-12-22T10:37:41+00:00",
+  "checked_at_utc": "2026-12-22T10:52:35+00:00",
   "ok": true,
   "level": "caution",
   "cancel_recent": 0,
@@ -594,7 +594,7 @@
   ]
  },
  "boards": {
-  "checked_at_utc": "2026-12-22T10:37:12+00:00",
+  "checked_at_utc": "2026-12-22T10:52:11+00:00",
   "hamad": {
    "ok": true,
    "departures": {
@@ -729,7 +729,7 @@
   }
  },
  "integrity": {
-  "checked_at_utc": "2026-12-22T10:42:59+00:00",
+  "checked_at_utc": "2026-12-22T10:57:57+00:00",
   "flags": [],
   "material": false
  }
