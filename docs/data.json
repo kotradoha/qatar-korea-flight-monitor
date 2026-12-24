@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2026-12-24T04:37:12+00:00",
- "generated_at_doha": "2026-12-24 07:37",
- "generated_at_seoul": "2026-12-24 13:37",
+ "generated_at_utc": "2026-12-24T04:52:11+00:00",
+ "generated_at_doha": "2026-12-24 07:52",
+ "generated_at_seoul": "2026-12-24 13:52",
  "degraded": false,
  "fetch_health": {
   "ok": 80,
@@ -16,7 +16,7 @@
   "warning_stated": true,
   "advisories": [],
   "source": "https://safeairspace.net/qatar/",
-  "checked_at_utc": "2026-12-24T04:37:25+00:00",
+  "checked_at_utc": "2026-12-24T04:52:17+00:00",
   "ok": true,
   "level": "caution",
   "cancel_recent": 0,
@@ -24,17 +24,7 @@
   "status": "caution",
   "override": null
  },
- "alerts": [
-  {
-   "flight": "QR859",
-   "date": "2026-12-24",
-   "type": "delay",
-   "dep": 0,
-   "arr": 22,
-   "minutes": 22,
-   "state": "actual"
-  }
- ],
+ "alerts": [],
  "travel_updates": [],
  "qr_notices": [],
  "news_notices": [],
@@ -674,7 +664,7 @@
   ]
  },
  "boards": {
-  "checked_at_utc": "2026-12-24T04:37:12+00:00",
+  "checked_at_utc": "2026-12-24T04:52:11+00:00",
   "hamad": {
    "ok": true,
    "departures": {
@@ -823,7 +813,7 @@
   }
  },
  "integrity": {
-  "checked_at_utc": "2026-12-24T04:42:24+00:00",
+  "checked_at_utc": "2026-12-24T04:57:34+00:00",
   "flags": [],
   "material": false
  }
