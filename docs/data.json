@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2026-12-25T09:22:12+00:00",
- "generated_at_doha": "2026-12-25 12:22",
- "generated_at_seoul": "2026-12-25 18:22",
+ "generated_at_utc": "2026-12-25T09:37:11+00:00",
+ "generated_at_doha": "2026-12-25 12:37",
+ "generated_at_seoul": "2026-12-25 18:37",
  "degraded": false,
  "fetch_health": {
   "ok": 80,
@@ -16,7 +16,7 @@
   "warning_stated": true,
   "advisories": [],
   "source": "https://safeairspace.net/qatar/",
-  "checked_at_utc": "2026-12-25T09:22:27+00:00",
+  "checked_at_utc": "2026-12-25T09:37:16+00:00",
   "ok": true,
   "level": "caution",
   "cancel_recent": 0,
@@ -550,8 +550,9 @@
    "note": "매주 금요일 운항",
    "note_en": "Weekly on Fridays",
    "badge": {
-    "state": "good",
-    "kind": "normal"
+    "state": "warn",
+    "kind": "delayed",
+    "delay": 35
    },
    "days": [
     {
@@ -571,15 +572,15 @@
      "date": "2026-12-25",
      "label": "12/25 (금)",
      "label_en": "Fri 12/25",
-     "dep": "18:30",
+     "dep": "18:31",
      "arr": "23:20",
      "sched_dep_eff": "18:30",
      "sched_arr_eff": "22:30",
-     "kind": "sched",
+     "kind": "inflight",
      "cls": "good",
-     "delay": 0,
+     "delay": 1,
      "confirmed": true,
-     "delay_dep": 0,
+     "delay_dep": 1,
      "delay_arr": 0,
      "board": {
       "doha": {
@@ -591,9 +592,9 @@
        "source": "HIA"
       },
       "korea": {
-       "status": "Gate Closed",
+       "status": "Departure",
        "sched": "1830",
-       "est": "1830",
+       "est": "1831",
        "airport": "DOH",
        "source": "ICN"
       }
@@ -638,9 +639,9 @@
      "source": "HIA"
     },
     "korea": {
-     "status": "Gate Closed",
+     "status": "Departure",
      "sched": "1830",
-     "est": "1830",
+     "est": "1831",
      "airport": "DOH",
      "source": "ICN"
     }
@@ -681,7 +682,7 @@
   ]
  },
  "boards": {
-  "checked_at_utc": "2026-12-25T09:22:12+00:00",
+  "checked_at_utc": "2026-12-25T09:37:11+00:00",
   "hamad": {
    "ok": true,
    "departures": {
@@ -803,9 +804,9 @@
      "airport": "DOH"
     },
     "QR863@2026-12-25": {
-     "status": "Gate Closed",
+     "status": "Departure",
      "sched": "1830",
-     "est": "1830",
+     "est": "1831",
      "airport": "DOH"
     },
     "QR859@2026-12-24": {
@@ -836,7 +837,7 @@
   }
  },
  "integrity": {
-  "checked_at_utc": "2026-12-25T09:27:24+00:00",
+  "checked_at_utc": "2026-12-25T09:42:30+00:00",
   "flags": [],
   "material": false
  }
