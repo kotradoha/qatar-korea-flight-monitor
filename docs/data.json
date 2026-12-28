@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2026-12-28T08:07:14+00:00",
- "generated_at_doha": "2026-12-28 11:07",
- "generated_at_seoul": "2026-12-28 17:07",
+ "generated_at_utc": "2026-12-28T08:22:21+00:00",
+ "generated_at_doha": "2026-12-28 11:22",
+ "generated_at_seoul": "2026-12-28 17:22",
  "degraded": false,
  "fetch_health": {
   "ok": 79,
@@ -16,7 +16,7 @@
   "warning_stated": true,
   "advisories": [],
   "source": "https://safeairspace.net/qatar/",
-  "checked_at_utc": "2026-12-28T08:07:41+00:00",
+  "checked_at_utc": "2026-12-28T08:22:45+00:00",
   "ok": true,
   "level": "caution",
   "cancel_recent": 0,
@@ -24,7 +24,17 @@
   "status": "caution",
   "override": null
  },
- "alerts": [],
+ "alerts": [
+  {
+   "flight": "QR858",
+   "date": "2026-12-28",
+   "type": "delay",
+   "dep": 0,
+   "arr": 80,
+   "minutes": 80,
+   "state": "expected"
+  }
+ ],
  "travel_updates": [],
  "qr_notices": [],
  "news_notices": [],
@@ -55,8 +65,9 @@
    "note": "매일 운항",
    "note_en": "Daily",
    "badge": {
-    "state": "good",
-    "kind": "normal"
+    "state": "warn",
+    "kind": "delayed",
+    "delay": 80
    },
    "days": [
     {
@@ -77,25 +88,15 @@
      "label": "12/28 (월)",
      "label_en": "Mon 12/28",
      "dep": "02:09",
-     "arr": "17:15",
+     "arr": "18:35",
      "sched_dep_eff": "03:30",
      "sched_arr_eff": "18:30",
-     "kind": "sched",
+     "kind": "inflight",
      "cls": "good",
-     "delay": 0,
+     "delay": 80,
      "confirmed": true,
      "delay_dep": 0,
-     "delay_arr": 5,
-     "board": {
-      "korea": {
-       "status": "Delayed",
-       "sched": "1715",
-       "est": "1835",
-       "airport": "DOH",
-       "source": "ICN"
-      }
-     },
-     "board_ok": true
+     "delay_arr": 80
     },
     {
      "date": "2026-12-29",
@@ -203,12 +204,13 @@
    ],
    "position": null,
    "board": {
-    "korea": {
-     "status": "Delayed",
-     "sched": "1715",
-     "est": "1835",
-     "airport": "DOH",
-     "source": "ICN"
+    "doha": {
+     "status": "Scheduled",
+     "statusCode": "SH",
+     "sched": "02:15",
+     "est": "02:15",
+     "other": "ICN",
+     "source": "HIA"
     }
    },
    "last_done": {
@@ -250,7 +252,7 @@
      "date": "2026-12-28",
      "label": "12/28 (월)",
      "label_en": "Mon 12/28",
-     "dep": "00:26",
+     "dep": "00:25",
      "arr": "05:22",
      "sched_dep_eff": "01:20",
      "sched_arr_eff": "05:20",
@@ -266,16 +268,8 @@
        "est": "05:22",
        "other": "ICN",
        "source": "HIA"
-      },
-      "korea": {
-       "status": "Departure",
-       "sched": "0020",
-       "est": "0026",
-       "airport": "DOH",
-       "source": "ICN"
       }
      },
-     "delay_dep": 0,
      "delay_arr": 12,
      "board_ok": true
     },
@@ -392,25 +386,17 @@
      "est": "05:22",
      "other": "ICN",
      "source": "HIA"
-    },
-    "korea": {
-     "status": "Departure",
-     "sched": "0020",
-     "est": "0026",
-     "airport": "DOH",
-     "source": "ICN"
     }
    },
    "last_done": {
     "date": "2026-12-28",
     "label": "12/28 (월)",
     "label_en": "Mon 12/28",
-    "dep": "00:26",
+    "dep": "00:25",
     "arr": "05:22",
     "kind": "landed",
     "cls": "good",
     "delay": 12,
-    "delay_dep": 0,
     "delay_arr": 12,
     "confirmed": true
    }
@@ -591,7 +577,7 @@
   ]
  },
  "boards": {
-  "checked_at_utc": "2026-12-28T08:07:14+00:00",
+  "checked_at_utc": "2026-12-28T08:22:21+00:00",
   "hamad": {
    "ok": true,
    "departures": {
@@ -670,35 +656,7 @@
    }
   },
   "icn": {
-   "ok": true,
-   "arrivals": {
-    "QR858@2026-12-28": {
-     "status": "Delayed",
-     "sched": "1715",
-     "est": "1835",
-     "airport": "DOH"
-    },
-    "QR858@2026-12-27": {
-     "status": "Arrived",
-     "sched": "1715",
-     "est": "1746",
-     "airport": "DOH"
-    }
-   },
-   "departures": {
-    "QR859@2026-12-28": {
-     "status": "Departure",
-     "sched": "0020",
-     "est": "0026",
-     "airport": "DOH"
-    },
-    "QR859@2026-12-27": {
-     "status": "Departure",
-     "sched": "0020",
-     "est": "0013",
-     "airport": "DOH"
-    }
-   }
+   "ok": false
   }
  },
  "icn_future": {
@@ -722,7 +680,7 @@
   }
  },
  "integrity": {
-  "checked_at_utc": "2026-12-28T08:13:04+00:00",
+  "checked_at_utc": "2026-12-28T08:28:23+00:00",
   "flags": [],
   "material": false
  }
