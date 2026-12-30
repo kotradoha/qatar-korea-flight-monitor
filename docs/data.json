@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2026-12-30T21:22:10+00:00",
- "generated_at_doha": "2026-12-31 00:22",
- "generated_at_seoul": "2026-12-31 06:22",
+ "generated_at_utc": "2026-12-30T21:37:11+00:00",
+ "generated_at_doha": "2026-12-31 00:37",
+ "generated_at_seoul": "2026-12-31 06:37",
  "degraded": false,
  "fetch_health": {
   "ok": 80,
@@ -16,7 +16,7 @@
   "warning_stated": true,
   "advisories": [],
   "source": "https://safeairspace.net/qatar/",
-  "checked_at_utc": "2026-12-30T21:22:18+00:00",
+  "checked_at_utc": "2026-12-30T21:37:37+00:00",
   "ok": true,
   "level": "caution",
   "cancel_recent": 0,
@@ -256,7 +256,27 @@
      "kind": "inflight",
      "cls": "good",
      "delay": 0,
-     "confirmed": true
+     "confirmed": true,
+     "board": {
+      "doha": {
+       "status": "Scheduled",
+       "statusCode": "SH",
+       "sched": "05:10",
+       "est": "05:09",
+       "other": "ICN",
+       "source": "HIA"
+      },
+      "korea": {
+       "status": "Departure",
+       "sched": "0020",
+       "est": "0017",
+       "airport": "DOH",
+       "source": "ICN"
+      }
+     },
+     "delay_dep": 0,
+     "delay_arr": 0,
+     "board_ok": true
     },
     {
      "date": "2027-01-01",
@@ -351,6 +371,23 @@
     }
    ],
    "position": null,
+   "board": {
+    "doha": {
+     "status": "Scheduled",
+     "statusCode": "SH",
+     "sched": "05:10",
+     "est": "05:09",
+     "other": "ICN",
+     "source": "HIA"
+    },
+    "korea": {
+     "status": "Departure",
+     "sched": "0020",
+     "est": "0017",
+     "airport": "DOH",
+     "source": "ICN"
+    }
+   },
    "last_done": {
     "date": "2026-12-30",
     "label": "12/30 (수)",
@@ -410,7 +447,19 @@
      "kind": "sched",
      "cls": "good",
      "delay": 0,
-     "confirmed": true
+     "confirmed": true,
+     "board": {
+      "doha": {
+       "status": "Scheduled",
+       "statusCode": "SH",
+       "sched": "19:55",
+       "est": "19:55",
+       "other": "ICN",
+       "source": "HIA"
+      }
+     },
+     "delay_dep": 0,
+     "board_ok": true
     },
     {
      "date": "2027-01-07",
@@ -440,6 +489,16 @@
     }
    ],
    "position": null,
+   "board": {
+    "doha": {
+     "status": "Scheduled",
+     "statusCode": "SH",
+     "sched": "19:55",
+     "est": "19:55",
+     "other": "ICN",
+     "source": "HIA"
+    }
+   },
    "last_done": {
     "date": "2026-12-24",
     "label": "12/24 (목)",
@@ -546,9 +605,62 @@
   ]
  },
  "boards": {
-  "checked_at_utc": "2026-12-30T21:22:10+00:00",
+  "checked_at_utc": "2026-12-30T21:37:11+00:00",
   "hamad": {
-   "ok": false
+   "ok": true,
+   "departures": {
+    "QR858@2026-12-29": {
+     "status": "Departed",
+     "statusCode": "DP",
+     "sched": "02:15",
+     "est": "02:18",
+     "other": "ICN"
+    },
+    "QR858@2026-12-30": {
+     "status": "Departed",
+     "statusCode": "DP",
+     "sched": "02:15",
+     "est": "02:22",
+     "other": "ICN"
+    },
+    "QR862@2026-12-31": {
+     "status": "Scheduled",
+     "statusCode": "SH",
+     "sched": "19:55",
+     "est": "19:55",
+     "other": "ICN"
+    }
+   },
+   "arrivals": {
+    "QR859@2026-12-28": {
+     "status": "All Bags Delivered",
+     "statusCode": "ABD",
+     "sched": "05:10",
+     "est": "05:22",
+     "other": "ICN"
+    },
+    "QR859@2026-12-29": {
+     "status": "All Bags Delivered",
+     "statusCode": "ABD",
+     "sched": "05:10",
+     "est": "05:21",
+     "other": "ICN"
+    },
+    "QR859@2026-12-30": {
+     "status": "All Bags Delivered",
+     "statusCode": "ABD",
+     "sched": "05:10",
+     "est": "05:16",
+     "other": "ICN"
+    },
+    "QR859@2026-12-31": {
+     "status": "Scheduled",
+     "statusCode": "SH",
+     "sched": "05:10",
+     "est": "05:09",
+     "other": "ICN"
+    }
+   }
   },
   "icn": {
    "ok": true,
@@ -567,10 +679,10 @@
     }
    },
    "departures": {
-    "QR859@2026-12-30": {
+    "QR859@2026-12-31": {
      "status": "Departure",
      "sched": "0020",
-     "est": "0013",
+     "est": "0017",
      "airport": "DOH"
     }
    }
@@ -596,7 +708,7 @@
   }
  },
  "integrity": {
-  "checked_at_utc": "2026-12-30T21:27:15+00:00",
+  "checked_at_utc": "2026-12-30T21:42:48+00:00",
   "flags": [],
   "material": false
  }
