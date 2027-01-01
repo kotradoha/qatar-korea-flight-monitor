@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2027-01-01T22:22:06+00:00",
- "generated_at_doha": "2027-01-02 01:22",
- "generated_at_seoul": "2027-01-02 07:22",
+ "generated_at_utc": "2027-01-01T22:37:19+00:00",
+ "generated_at_doha": "2027-01-02 01:37",
+ "generated_at_seoul": "2027-01-02 07:37",
  "degraded": false,
  "fetch_health": {
   "ok": 78,
@@ -16,7 +16,7 @@
   "warning_stated": true,
   "advisories": [],
   "source": "https://safeairspace.net/qatar/",
-  "checked_at_utc": "2027-01-01T22:22:12+00:00",
+  "checked_at_utc": "2027-01-01T22:37:41+00:00",
   "ok": true,
   "level": "caution",
   "cancel_recent": 0,
@@ -29,9 +29,9 @@
    "flight": "QR859",
    "date": "2027-01-02",
    "type": "delay",
-   "dep": 0,
+   "dep": 35,
    "arr": 30,
-   "minutes": 30,
+   "minutes": 35,
    "state": "expected"
   }
  ],
@@ -87,7 +87,7 @@
      "label": "1/2 (토)",
      "label_en": "Sat 1/2",
      "dep": "03:10",
-     "arr": "18:10",
+     "arr": "17:35",
      "sched_dep_eff": "03:30",
      "sched_arr_eff": "18:30",
      "kind": "sched",
@@ -102,17 +102,9 @@
        "est": "03:10",
        "other": "ICN",
        "source": "HIA"
-      },
-      "korea": {
-       "status": "",
-       "sched": "1810",
-       "est": "1810",
-       "airport": "DOH",
-       "source": "ICN"
       }
      },
      "delay_dep": 0,
-     "delay_arr": 0,
      "board_ok": true
     },
     {
@@ -216,13 +208,6 @@
      "est": "03:10",
      "other": "ICN",
      "source": "HIA"
-    },
-    "korea": {
-     "status": "",
-     "sched": "1810",
-     "est": "1810",
-     "airport": "DOH",
-     "source": "ICN"
     }
    },
    "last_done": {
@@ -258,7 +243,7 @@
    "badge": {
     "state": "warn",
     "kind": "delayed",
-    "delay": 52
+    "delay": 35
    },
    "days": [
     {
@@ -278,15 +263,15 @@
      "date": "2027-01-02",
      "label": "1/2 (토)",
      "label_en": "Sat 1/2",
-     "dep": "00:57",
+     "dep": "00:55",
      "arr": "05:10",
      "sched_dep_eff": "01:20",
      "sched_arr_eff": "05:20",
      "kind": "inflight",
      "cls": "good",
-     "delay": 30,
+     "delay": 35,
      "confirmed": true,
-     "delay_dep": 0,
+     "delay_dep": 35,
      "delay_arr": 30,
      "board": {
       "doha": {
@@ -296,13 +281,6 @@
        "est": "05:40",
        "other": "ICN",
        "source": "HIA"
-      },
-      "korea": {
-       "status": "Departure",
-       "sched": "0020",
-       "est": "0057",
-       "airport": "DOH",
-       "source": "ICN"
       }
      },
      "board_ok": true
@@ -408,13 +386,6 @@
      "est": "05:40",
      "other": "ICN",
      "source": "HIA"
-    },
-    "korea": {
-     "status": "Departure",
-     "sched": "0020",
-     "est": "0057",
-     "airport": "DOH",
-     "source": "ICN"
     }
    },
    "last_done": {
@@ -607,7 +578,7 @@
   ]
  },
  "boards": {
-  "checked_at_utc": "2027-01-01T22:22:06+00:00",
+  "checked_at_utc": "2027-01-01T22:37:19+00:00",
   "hamad": {
    "ok": true,
    "departures": {
@@ -686,47 +657,7 @@
    }
   },
   "icn": {
-   "ok": true,
-   "arrivals": {
-    "QR858@2027-01-02": {
-     "status": "",
-     "sched": "1810",
-     "est": "1810",
-     "airport": "DOH"
-    },
-    "QR862@2027-01-01": {
-     "status": "Arrived",
-     "sched": "1030",
-     "est": "1048",
-     "airport": "DOH"
-    },
-    "QR858@2027-01-01": {
-     "status": "Arrived",
-     "sched": "1715",
-     "est": "1804",
-     "airport": "DOH"
-    }
-   },
-   "departures": {
-    "QR859@2027-01-02": {
-     "status": "Departure",
-     "sched": "0020",
-     "est": "0057",
-     "airport": "DOH"
-    },
-    "QR859@2027-01-01": {
-     "status": "Departure",
-     "sched": "0020",
-     "est": "0023",
-     "airport": "DOH"
-    },
-    "QR863@2027-01-01": {
-     "status": "Departure",
-     "sched": "1830",
-     "est": "1826",
-     "airport": "DOH"
-    }
-   }
+   "ok": false
   }
  },
  "icn_future": {
@@ -747,7 +678,7 @@
   }
  },
  "integrity": {
-  "checked_at_utc": "2027-01-01T22:27:25+00:00",
+  "checked_at_utc": "2027-01-01T22:43:33+00:00",
   "flags": [],
   "material": false
  }
