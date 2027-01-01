@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2027-01-01T01:37:06+00:00",
- "generated_at_doha": "2027-01-01 04:37",
- "generated_at_seoul": "2027-01-01 10:37",
+ "generated_at_utc": "2027-01-01T01:52:07+00:00",
+ "generated_at_doha": "2027-01-01 04:52",
+ "generated_at_seoul": "2027-01-01 10:52",
  "degraded": false,
  "fetch_health": {
   "ok": 80,
@@ -16,7 +16,7 @@
   "warning_stated": true,
   "advisories": [],
   "source": "https://safeairspace.net/qatar/",
-  "checked_at_utc": "2027-01-01T01:37:13+00:00",
+  "checked_at_utc": "2027-01-01T01:52:18+00:00",
   "ok": true,
   "level": "caution",
   "cancel_recent": 0,
@@ -263,7 +263,7 @@
      "label": "1/1 (금)",
      "label_en": "Fri 1/1",
      "dep": "00:23",
-     "arr": "05:06",
+     "arr": "05:01",
      "sched_dep_eff": "01:20",
      "sched_arr_eff": "05:20",
      "kind": "inflight",
@@ -421,33 +421,20 @@
    },
    "days": [
     {
-     "date": "2026-12-24",
-     "label": "12/24 (목)",
-     "label_en": "Thu 12/24",
-     "dep": "19:24",
-     "arr": "익일 09:23",
-     "kind": "landed",
-     "cls": "good",
-     "delay": 0,
-     "delay_dep": 0,
-     "delay_arr": 0,
-     "confirmed": true
-    },
-    {
      "date": "2026-12-31",
      "label": "12/31 (목)",
      "label_en": "Thu 12/31",
      "dep": "20:05",
-     "arr": "익일 10:30",
+     "arr": "익일 10:48",
      "sched_dep_eff": "20:25",
      "sched_arr_eff": "11:25",
-     "kind": "inflight",
+     "kind": "landed",
      "cls": "good",
      "delay": 0,
      "confirmed": true,
      "board": {
       "korea": {
-       "status": "Landing",
+       "status": "Arrived",
        "sched": "1030",
        "est": "1048",
        "airport": "DOH",
@@ -487,7 +474,7 @@
    "position": null,
    "board": {
     "korea": {
-     "status": "Landing",
+     "status": "Arrived",
      "sched": "1030",
      "est": "1048",
      "airport": "DOH",
@@ -495,15 +482,14 @@
     }
    },
    "last_done": {
-    "date": "2026-12-24",
-    "label": "12/24 (목)",
-    "label_en": "Thu 12/24",
-    "dep": "19:24",
-    "arr": "익일 09:23",
+    "date": "2026-12-31",
+    "label": "12/31 (목)",
+    "label_en": "Thu 12/31",
+    "dep": "20:05",
+    "arr": "익일 10:48",
     "kind": "landed",
     "cls": "good",
     "delay": 0,
-    "delay_dep": 0,
     "delay_arr": 0,
     "confirmed": true
    }
@@ -640,7 +626,7 @@
   ]
  },
  "boards": {
-  "checked_at_utc": "2027-01-01T01:37:06+00:00",
+  "checked_at_utc": "2027-01-01T01:52:07+00:00",
   "hamad": {
    "ok": false
   },
@@ -648,7 +634,7 @@
    "ok": true,
    "arrivals": {
     "QR862@2027-01-01": {
-     "status": "Landing",
+     "status": "Arrived",
      "sched": "1030",
      "est": "1048",
      "airport": "DOH"
@@ -706,7 +692,7 @@
   }
  },
  "integrity": {
-  "checked_at_utc": "2027-01-01T01:42:10+00:00",
+  "checked_at_utc": "2027-01-01T01:57:17+00:00",
   "flags": [],
   "material": false
  }
