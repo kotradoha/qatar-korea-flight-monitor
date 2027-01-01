@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2027-01-01T01:22:07+00:00",
- "generated_at_doha": "2027-01-01 04:22",
- "generated_at_seoul": "2027-01-01 10:22",
+ "generated_at_utc": "2027-01-01T01:37:06+00:00",
+ "generated_at_doha": "2027-01-01 04:37",
+ "generated_at_seoul": "2027-01-01 10:37",
  "degraded": false,
  "fetch_health": {
   "ok": 80,
@@ -16,7 +16,7 @@
   "warning_stated": true,
   "advisories": [],
   "source": "https://safeairspace.net/qatar/",
-  "checked_at_utc": "2027-01-01T01:22:22+00:00",
+  "checked_at_utc": "2027-01-01T01:37:13+00:00",
   "ok": true,
   "level": "caution",
   "cancel_recent": 0,
@@ -441,15 +441,15 @@
      "arr": "익일 10:30",
      "sched_dep_eff": "20:25",
      "sched_arr_eff": "11:25",
-     "kind": "sched",
+     "kind": "inflight",
      "cls": "good",
      "delay": 0,
      "confirmed": true,
      "board": {
       "korea": {
-       "status": "Delayed",
+       "status": "Landing",
        "sched": "1030",
-       "est": "1051",
+       "est": "1048",
        "airport": "DOH",
        "source": "ICN"
       }
@@ -487,9 +487,9 @@
    "position": null,
    "board": {
     "korea": {
-     "status": "Delayed",
+     "status": "Landing",
      "sched": "1030",
-     "est": "1051",
+     "est": "1048",
      "airport": "DOH",
      "source": "ICN"
     }
@@ -640,7 +640,7 @@
   ]
  },
  "boards": {
-  "checked_at_utc": "2027-01-01T01:22:07+00:00",
+  "checked_at_utc": "2027-01-01T01:37:06+00:00",
   "hamad": {
    "ok": false
   },
@@ -648,9 +648,9 @@
    "ok": true,
    "arrivals": {
     "QR862@2027-01-01": {
-     "status": "Delayed",
+     "status": "Landing",
      "sched": "1030",
-     "est": "1051",
+     "est": "1048",
      "airport": "DOH"
     },
     "QR858@2027-01-01": {
@@ -706,7 +706,7 @@
   }
  },
  "integrity": {
-  "checked_at_utc": "2027-01-01T01:27:57+00:00",
+  "checked_at_utc": "2027-01-01T01:42:10+00:00",
   "flags": [],
   "material": false
  }
