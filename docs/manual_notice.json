@@ -19,6 +19,14 @@
       "date": "2027-01-02",
       "until": "2027-01-05",
       "url": "https://www.qatarairways.com/en/travel-alerts.html"
+    },
+    {
+      "title": "[EASA] 중동 공역 고위험 권고 — 도하 FIR 포함, 1/4까지 (운항 중단 아님)",
+      "title_en": "[EASA] Middle East airspace advisory incl. Doha FIR, until 4 Jan (flights operating)",
+      "title_ar": "[EASA] تحذير عالي الخطورة لأجواء الشرق الأوسط يشمل إقليم معلومات الطيران بالدوحة حتى 4 يناير (الرحلات مستمرة)",
+      "date": "2027-01-02",
+      "until": "2027-01-05",
+      "url": "https://www.easa.europa.eu/en/domains/air-operations/czibs/czib-2027-01"
     }
   ],
   "route_notes": [
