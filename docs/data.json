@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2027-01-02T14:31:23+00:00",
- "generated_at_doha": "2027-01-02 17:31",
- "generated_at_seoul": "2027-01-02 23:31",
+ "generated_at_utc": "2027-01-02T14:51:19+00:00",
+ "generated_at_doha": "2027-01-02 17:51",
+ "generated_at_seoul": "2027-01-02 23:51",
  "degraded": false,
  "fetch_health": {
   "ok": 78,
@@ -24,11 +24,11 @@
   ],
   "parse_degraded": true,
   "source": "https://safeairspace.net/qatar/",
-  "checked_at_utc": "2027-01-02T14:31:47+00:00",
+  "checked_at_utc": "2027-01-02T14:51:46+00:00",
   "ok": true,
   "easa": {
    "ok": true,
-   "checked_at_utc": "2027-01-02T14:31:47+00:00",
+   "checked_at_utc": "2027-01-02T14:51:46+00:00",
    "items": [
     {
      "czib": "CZIB-2027-01",
@@ -652,7 +652,7 @@
   ]
  },
  "boards": {
-  "checked_at_utc": "2027-01-02T14:31:23+00:00",
+  "checked_at_utc": "2027-01-02T14:51:19+00:00",
   "hamad": {
    "ok": true,
    "departures": {
@@ -683,16 +683,17 @@
      "sched": "03:10",
      "est": "03:13",
      "other": "ICN"
-    },
-    "QR862@2026-12-31": {
-     "status": "Departed",
-     "statusCode": "DP",
-     "sched": "19:55",
-     "est": "20:05",
-     "other": "ICN"
     }
    },
-   "arrivals": {}
+   "arrivals": {
+    "QR863@2027-01-01": {
+     "status": "All Bags Delivered",
+     "statusCode": "ABD",
+     "sched": "23:20",
+     "est": "23:25",
+     "other": "ICN"
+    }
+   }
   },
   "icn": {
    "ok": true,
@@ -750,7 +751,7 @@
   }
  },
  "integrity": {
-  "checked_at_utc": "2027-01-02T14:51:11+00:00",
+  "checked_at_utc": "2027-01-02T15:05:09+00:00",
   "flags": [],
   "material": false
  }
