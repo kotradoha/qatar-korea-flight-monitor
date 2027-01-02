@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2027-01-02T16:16:04+00:00",
- "generated_at_doha": "2027-01-02 19:16",
- "generated_at_seoul": "2027-01-03 01:16",
+ "generated_at_utc": "2027-01-02T16:26:00+00:00",
+ "generated_at_doha": "2027-01-02 19:26",
+ "generated_at_seoul": "2027-01-03 01:26",
  "degraded": false,
  "fetch_health": {
   "ok": 79,
@@ -24,11 +24,11 @@
   ],
   "parse_degraded": true,
   "source": "https://safeairspace.net/qatar/",
-  "checked_at_utc": "2027-01-02T16:16:09+00:00",
+  "checked_at_utc": "2027-01-02T16:26:06+00:00",
   "ok": true,
   "easa": {
    "ok": true,
-   "checked_at_utc": "2027-01-02T16:16:09+00:00",
+   "checked_at_utc": "2027-01-02T16:26:06+00:00",
    "items": [
     {
      "czib": "CZIB-2027-01",
@@ -703,7 +703,7 @@
   ]
  },
  "boards": {
-  "checked_at_utc": "2027-01-02T16:16:04+00:00",
+  "checked_at_utc": "2027-01-02T16:26:00+00:00",
   "hamad": {
    "ok": true,
    "departures": {
@@ -838,7 +838,7 @@
   }
  },
  "integrity": {
-  "checked_at_utc": "2027-01-02T16:25:53+00:00",
+  "checked_at_utc": "2027-01-02T16:39:49+00:00",
   "flags": [],
   "material": false
  }
