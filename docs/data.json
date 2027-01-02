@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2027-01-02T17:47:04+00:00",
- "generated_at_doha": "2027-01-02 20:47",
- "generated_at_seoul": "2027-01-03 02:47",
+ "generated_at_utc": "2027-01-02T18:05:47+00:00",
+ "generated_at_doha": "2027-01-02 21:05",
+ "generated_at_seoul": "2027-01-03 03:05",
  "degraded": false,
  "fetch_health": {
   "ok": 79,
@@ -24,11 +24,11 @@
   ],
   "parse_degraded": true,
   "source": "https://safeairspace.net/qatar/",
-  "checked_at_utc": "2027-01-02T17:47:31+00:00",
+  "checked_at_utc": "2027-01-02T18:05:53+00:00",
   "ok": true,
   "easa": {
    "ok": true,
-   "checked_at_utc": "2027-01-02T17:47:31+00:00",
+   "checked_at_utc": "2027-01-02T18:05:53+00:00",
    "items": [
     {
      "czib": "CZIB-2027-01",
@@ -84,12 +84,21 @@
  "travel_updates": [],
  "qr_notices": [
   {
-   "title": "[카타르항공] 중동 정세로 일부 노선 운항 중단 및 하마드공항 지연 (1/2~1/4)",
-   "title_en": "[Qatar Airways] Some routes cancelled and delays at Hamad International Airport (2-4 Jan)",
-   "title_ar": "[الخطوط الجوية القطرية] إلغاء بعض الرحلات وتأخيرات في مطار حمد الدولي (2-4 يناير)",
+   "title": "[카타르항공] 1/2(토) 남은 시간 도하 도착편 전편 결항 — 런던·방콕·카사블랑카·카이로·이스탄불·파리 출발편만 예외 (인천 출발편은 예외 아님). 1/3 스케줄은 카타르항공이 추후 공지 예정",
+   "title_en": "[Qatar Airways] All flights TO Doha cancelled for the rest of Sat 2 Jan, except departures from LHR, BKK, CMN, CAI, IST and CDG (Incheon is not exempt). Schedule for 3 Jan to be published later.",
+   "title_ar": "[الخطوط الجوية القطرية] إلغاء جميع الرحلات المتجهة إلى الدوحة لبقية يوم السبت 2 يناير، باستثناء المغادرة من لندن وبانكوك والدار البيضاء والقاهرة وإسطنبول وباريس (إنتشون غير مستثناة). سيُعلن جدول 3 يناير لاحقًا.",
    "date": "2027-01-02",
-   "until": "2027-01-05",
-   "url": "https://www.qatarairways.com/en/travel-alerts.html",
+   "until": "2027-01-04",
+   "url": "https://fs.qatarairways.com/flightstatus/search",
+   "source": "operator"
+  },
+  {
+   "title": "[하마드공항] 도하 출발 승객 탑승수속 중단 — 1/2(토) 21:00까지로 3시간 연장(당초 18:00). 공항 출발 전 반드시 운항 상황 확인",
+   "title_en": "[Hamad International] Check-in for passengers departing Doha paused until at least 21:00 on Sat 2 Jan (extended by three hours from 18:00). Check flight status before travelling to the airport.",
+   "title_ar": "[مطار حمد الدولي] تعليق إجراءات السفر للمغادرين من الدوحة حتى الساعة 21:00 على الأقل يوم السبت 2 يناير (تمديد ثلاث ساعات من 18:00). يُرجى التحقق من حالة الرحلة قبل التوجه إلى المطار.",
+   "date": "2027-01-02",
+   "until": "2027-01-04",
+   "url": "https://dohahamadairport.com/airlines/flight-status",
    "source": "operator"
   },
   {
@@ -98,7 +107,7 @@
    "title_ar": "[EASA] تحذير عالي الخطورة لأجواء الشرق الأوسط يشمل إقليم معلومات الطيران بالدوحة حتى 4 يناير (الرحلات مستمرة)",
    "date": "2027-01-02",
    "until": "2027-01-05",
-   "url": "https://www.easa.europa.eu/en/domains/air-operations/czibs/czib-2027-01",
+   "url": "https://www.easa.europa.eu/en/domains/air-operations/czibs/",
    "source": "operator"
   }
  ],
@@ -118,20 +127,28 @@
  "news_since_utc": "2026-07-30T14:02:28+00:00",
  "route_notes": [
   {
-   "title": "QR859 1/3편(인천 00:20 출발) — 하마드공항 전광판에 '결항(Cancelled)' 표시. 1/2 14:15 도하 기준이며 항공사 공식 확인 전이라 미확정입니다. 탑승 예정이시면 공항 출발 전 카타르항공에 직접 확인하세요.",
-   "title_en": "QR859 on 3 Jan (dep Incheon 00:20) is shown as Cancelled on the Hamad Airport board as of 14:15 Doha, 2 Jan. Not yet confirmed by the airline - if you are booked, please check directly with Qatar Airways before travelling to the airport.",
-   "title_ar": "تُظهر شاشة مطار حمد الرحلة QR859 ليوم 3 يناير (مغادرة إنتشون 00:20) على أنها ملغاة حتى الساعة 14:15 بتوقيت الدوحة في 2 يناير. لم تؤكدها الخطوط الجوية القطرية رسمياً بعد - يُرجى التحقق مباشرة مع الخطوط قبل التوجه إلى المطار.",
+   "title": "【결항 확정】 QR859 1/3편 (인천 00:20 출발 → 도하 05:10 도착) 결항. 하마드공항 전광판·FlightStats·카타르항공의 도하 도착편 일괄 결항 공지 3개 소스 일치. 인천은 예외 공항 6곳에 미포함. (1/2 21:00 도하 기준)",
+   "title_en": "[CONFIRMED CANCELLED] QR859 on 3 Jan (dep Incheon 00:20, arr Doha 05:10). Confirmed by three sources: the Hamad airport board, FlightStats, and Qatar Airways' blanket cancellation of Doha arrivals; Incheon is not among the six exempt airports. (As of 21:00 Doha, 2 Jan)",
+   "title_ar": "[إلغاء مؤكد] الرحلة QR859 في 3 يناير (المغادرة من إنتشون 00:20 والوصول إلى الدوحة 05:10). تأكيد من ثلاثة مصادر: شاشة مطار حمد وFlightStats وإعلان الخطوط القطرية بإلغاء الرحلات القادمة إلى الدوحة؛ إنتشون ليست ضمن المطارات الستة المستثناة. (حتى 21:00 بتوقيت الدوحة، 2 يناير)",
    "date": "2027-01-02",
    "until": "2027-01-04",
-   "url": ""
+   "url": "https://fs.qatarairways.com/flightstatus/search"
   },
   {
-   "title": "도하 → 인천 QR858: 1/3~1/8 전 날짜 정상 예약 가능 (1/2 예매화면 확인). ※ 반대방향 인천 → 도하 QR859 1/3편은 위 항목을 확인하세요.",
-   "title_en": "Doha to Incheon QR858: bookable on all dates 3-8 Jan (checked 2 Jan). Note: for the Incheon to Doha QR859 on 3 Jan, see the item above.",
-   "title_ar": "الدوحة إلى إنتشون QR858: متاحة للحجز في جميع أيام 3-8 يناير (تم التحقق في 2 يناير). ملاحظة: بخصوص رحلة QR859 من إنتشون إلى الدوحة في 3 يناير، راجع البند أعلاه.",
+   "title": "도하 → 인천 QR858 1/3편(도하 03:10 출발)은 현재 운항 예정 유지. 일괄 결항은 '도하 도착편'만 대상이라 도하 출발편은 포함되지 않으나, 탑승수속 중단·지연의 영향을 받을 수 있고 1/3 스케줄은 추후 공지 예정이므로 출발 전 반드시 확인 필요. (1/2 21:00 도하 기준)",
+   "title_en": "Doha to Incheon QR858 on 3 Jan (dep Doha 03:10) is still scheduled. The blanket cancellation covers arrivals INTO Doha only, so Doha departures are not included - but they may be affected by the check-in pause and delays, and the 3 Jan schedule is still to be published. Confirm before travelling. (As of 21:00 Doha, 2 Jan)",
+   "title_ar": "الرحلة QR858 من الدوحة إلى إنتشون في 3 يناير (المغادرة 03:10) لا تزال مجدولة. الإلغاء الشامل يشمل الرحلات القادمة إلى الدوحة فقط، لكن قد تتأثر رحلات المغادرة بتعليق إجراءات السفر والتأخيرات، وسيُعلن جدول 3 يناير لاحقًا. يُرجى التأكد قبل السفر. (حتى 21:00 بتوقيت الدوحة، 2 يناير)",
    "date": "2027-01-02",
-   "until": "2027-01-09",
-   "url": ""
+   "until": "2027-01-04",
+   "url": "https://dohahamadairport.com/airlines/flight-status"
+  },
+  {
+   "title": "【주카타르 대사관 안전공지】 현지 정세 악화로 항공편 변경·취소 가능성이 있습니다. 하마드공항 및 항공사 홈페이지로 운항 상황을 수시로 확인하시고, 예약 변경·결항 가능성에 대비해 주시기 바랍니다. 본 현황판은 비공식 참고자료이며 최종 확인은 공식 채널에서 해 주세요.",
+   "title_en": "[Embassy of the Republic of Korea in Qatar - safety notice] Flights may be changed or cancelled as the regional situation worsens. Please check the Hamad airport and airline websites frequently and prepare for rebooking or cancellation. This board is an unofficial reference; always confirm through official channels.",
+   "title_ar": "[سفارة جمهورية كوريا في قطر - تنبيه أمني] قد تتغير الرحلات أو تُلغى مع تدهور الأوضاع الإقليمية. يُرجى متابعة موقعي مطار حمد وشركات الطيران باستمرار والاستعداد لإعادة الحجز أو الإلغاء. هذه اللوحة مرجع غير رسمي؛ يُرجى التأكد عبر القنوات الرسمية.",
+   "date": "2027-01-02",
+   "until": "2027-01-06",
+   "url": "https://dohahamadairport.com/airlines/flight-status"
   },
   {
    "title": "1/4 QR858 시각 변경: 도하 03:40 출발 / 인천 18:40 도착 (종전 03:10/18:10) — 결항 아님, 1/5부터 원래 시각 복귀",
@@ -180,17 +197,9 @@
      "sched_arr_eff": "18:10",
      "kind": "landed",
      "cls": "good",
-     "delay": 3,
+     "delay": 0,
      "confirmed": true,
      "board": {
-      "doha": {
-       "status": "Departed",
-       "statusCode": "DP",
-       "sched": "03:10",
-       "est": "03:13",
-       "other": "ICN",
-       "source": "HIA"
-      },
       "korea": {
        "status": "Arrived",
        "sched": "1810",
@@ -199,7 +208,6 @@
        "source": "ICN"
       }
      },
-     "delay_dep": 3,
      "delay_arr": 0,
      "board_ok": true
     },
@@ -308,14 +316,6 @@
    ],
    "position": null,
    "board": {
-    "doha": {
-     "status": "Departed",
-     "statusCode": "DP",
-     "sched": "03:10",
-     "est": "03:13",
-     "other": "ICN",
-     "source": "HIA"
-    },
     "korea": {
      "status": "Arrived",
      "sched": "1810",
@@ -332,8 +332,7 @@
     "arr": "18:07",
     "kind": "landed",
     "cls": "good",
-    "delay": 3,
-    "delay_dep": 3,
+    "delay": 0,
     "delay_arr": 0,
     "confirmed": true
    }
@@ -363,7 +362,7 @@
      "date": "2027-01-02",
      "label": "1/2 (토)",
      "label_en": "Sat 1/2",
-     "dep": "00:55",
+     "dep": "00:57",
      "arr": "06:39",
      "sched_dep_eff": "01:20",
      "sched_arr_eff": "05:20",
@@ -371,7 +370,7 @@
      "cls": "good",
      "delay": 89,
      "confirmed": true,
-     "delay_dep": 35,
+     "delay_dep": 0,
      "delay_arr": 89,
      "board": {
       "doha": {
@@ -381,6 +380,13 @@
        "est": "06:39",
        "other": "ICN",
        "source": "HIA"
+      },
+      "korea": {
+       "status": "Departure",
+       "sched": "0020",
+       "est": "0057",
+       "airport": "DOH",
+       "source": "ICN"
       }
      },
      "board_ok": true
@@ -517,12 +523,12 @@
     "date": "2027-01-02",
     "label": "1/2 (토)",
     "label_en": "Sat 1/2",
-    "dep": "00:55",
+    "dep": "00:57",
     "arr": "06:39",
     "kind": "landed",
     "cls": "good",
     "delay": 89,
-    "delay_dep": 35,
+    "delay_dep": 0,
     "delay_arr": 89,
     "confirmed": true
    }
@@ -696,46 +702,10 @@
   ]
  },
  "boards": {
-  "checked_at_utc": "2027-01-02T17:47:04+00:00",
+  "checked_at_utc": "2027-01-02T18:05:47+00:00",
   "hamad": {
    "ok": true,
-   "departures": {
-    "QR858@2026-12-30": {
-     "status": "Departed",
-     "statusCode": "DP",
-     "sched": "02:15",
-     "est": "02:22",
-     "other": "ICN"
-    },
-    "QR858@2026-12-31": {
-     "status": "Departed",
-     "statusCode": "DP",
-     "sched": "02:15",
-     "est": "02:21",
-     "other": "ICN"
-    },
-    "QR858@2027-01-01": {
-     "status": "Departed",
-     "statusCode": "DP",
-     "sched": "02:40",
-     "est": "03:04",
-     "other": "ICN"
-    },
-    "QR858@2027-01-02": {
-     "status": "Departed",
-     "statusCode": "DP",
-     "sched": "03:10",
-     "est": "03:13",
-     "other": "ICN"
-    },
-    "QR862@2026-12-31": {
-     "status": "Departed",
-     "statusCode": "DP",
-     "sched": "19:55",
-     "est": "20:05",
-     "other": "ICN"
-    }
-   },
+   "departures": {},
    "arrivals": {
     "QR859@2026-12-30": {
      "status": "All Bags Delivered",
@@ -771,6 +741,13 @@
      "sched": "05:10",
      "est": "05:10",
      "other": "ICN"
+    },
+    "QR863@2027-01-01": {
+     "status": "All Bags Delivered",
+     "statusCode": "ABD",
+     "sched": "23:20",
+     "est": "23:25",
+     "other": "ICN"
     }
    }
   },
@@ -790,7 +767,14 @@
      "airport": "DOH"
     }
    },
-   "departures": {}
+   "departures": {
+    "QR859@2027-01-02": {
+     "status": "Departure",
+     "sched": "0020",
+     "est": "0057",
+     "airport": "DOH"
+    }
+   }
   }
  },
  "icn_future": {
@@ -817,7 +801,7 @@
   }
  },
  "integrity": {
-  "checked_at_utc": "2027-01-02T18:05:34+00:00",
+  "checked_at_utc": "2027-01-02T18:21:57+00:00",
   "flags": [],
   "material": false
  }
