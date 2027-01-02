@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2027-01-02T10:22:07+00:00",
- "generated_at_doha": "2027-01-02 13:22",
- "generated_at_seoul": "2027-01-02 19:22",
+ "generated_at_utc": "2027-01-02T10:32:57+00:00",
+ "generated_at_doha": "2027-01-02 13:32",
+ "generated_at_seoul": "2027-01-02 19:32",
  "degraded": false,
  "fetch_health": {
   "ok": 78,
@@ -16,7 +16,7 @@
   "warning_stated": true,
   "advisories": [],
   "source": "https://safeairspace.net/qatar/",
-  "checked_at_utc": "2027-01-02T10:22:33+00:00",
+  "checked_at_utc": "2027-01-02T10:33:22+00:00",
   "ok": true,
   "level": "caution",
   "cancel_recent": 0,
@@ -26,11 +26,38 @@
  },
  "alerts": [],
  "travel_updates": [],
- "qr_notices": [],
+ "qr_notices": [
+  {
+   "title": "[카타르항공] 중동 정세로 일부 노선 운항 중단 및 하마드공항 지연 (1/2~1/4)",
+   "title_en": "[Qatar Airways] Some routes cancelled and delays at Hamad International Airport (2-4 Jan)",
+   "title_ar": "[الخطوط الجوية القطرية] إلغاء بعض الرحلات وتأخيرات في مطار حمد الدولي (2-4 يناير)",
+   "date": "2027-01-02",
+   "until": "2027-01-05",
+   "url": "https://www.qatarairways.com/en/travel-alerts.html",
+   "source": "operator"
+  }
+ ],
  "news_notices": [],
  "news_scanned_utc": "2027-01-02T07:07:29+00:00",
  "news_since_utc": "2026-07-30T14:02:28+00:00",
- "route_notes": [],
+ "route_notes": [
+  {
+   "title": "한국 노선 결항 없음 — 1/3~1/8 도하→인천 QR858 전 날짜 정상 예약 가능 (1/2 예매화면 확인)",
+   "title_en": "No cancellations on Korea routes - QR858 Doha-Incheon bookable on all dates 3-8 Jan (checked 2 Jan)",
+   "title_ar": "لا إلغاءات على خطوط كوريا - رحلة QR858 من الدوحة إلى إنتشون متاحة للحجز في جميع أيام 3-8 يناير",
+   "date": "2027-01-02",
+   "until": "2027-01-09",
+   "url": ""
+  },
+  {
+   "title": "1/4 QR858 시각 변경: 도하 03:40 출발 / 인천 18:40 도착 (종전 03:10/18:10) — 결항 아님, 1/5부터 원래 시각 복귀",
+   "title_en": "4 Jan QR858 retimed: departs Doha 03:40, arrives Incheon 18:40 - not cancelled; reverts to 03:10/18:10 from 5 Jan",
+   "title_ar": "تغيير توقيت QR858 في 4 يناير: المغادرة 03:40 والوصول 18:40 - الرحلة غير ملغاة، وتعود للتوقيت المعتاد من 5 يناير",
+   "date": "2027-01-02",
+   "until": "2027-01-05",
+   "url": ""
+  }
+ ],
  "order": [
   "QR858",
   "QR859",
@@ -65,23 +92,12 @@
      "label_en": "Sat 1/2",
      "dep": "03:13",
      "arr": "18:07",
-     "sched_dep_eff": "03:30",
-     "sched_arr_eff": "18:30",
+     "sched_dep_eff": "03:10",
+     "sched_arr_eff": "18:10",
      "kind": "landed",
      "cls": "good",
-     "delay": 0,
-     "confirmed": true,
-     "board": {
-      "korea": {
-       "status": "Arrived",
-       "sched": "1810",
-       "est": "1807",
-       "airport": "DOH",
-       "source": "ICN"
-      }
-     },
-     "delay_arr": 0,
-     "board_ok": true
+     "delay": 3,
+     "confirmed": true
     },
     {
      "date": "2027-01-03",
@@ -89,8 +105,8 @@
      "label_en": "Sun 1/3",
      "dep": "03:10",
      "arr": "18:10",
-     "sched_dep_eff": "03:30",
-     "sched_arr_eff": "18:30",
+     "sched_dep_eff": "03:10",
+     "sched_arr_eff": "18:10",
      "kind": "sched",
      "cls": "good",
      "delay": 0,
@@ -102,8 +118,8 @@
      "label_en": "Mon 1/4",
      "dep": "03:40",
      "arr": "18:40",
-     "sched_dep_eff": "03:30",
-     "sched_arr_eff": "18:30",
+     "sched_dep_eff": "03:40",
+     "sched_arr_eff": "18:40",
      "kind": "sched",
      "cls": "good",
      "delay": 0,
@@ -113,10 +129,10 @@
      "date": "2027-01-05",
      "label": "1/5 (화)",
      "label_en": "Tue 1/5",
-     "dep": "03:30",
-     "arr": "18:30",
-     "sched_dep_eff": "03:30",
-     "sched_arr_eff": "18:30",
+     "dep": "03:10",
+     "arr": "18:10",
+     "sched_dep_eff": "03:10",
+     "sched_arr_eff": "18:10",
      "kind": "plan",
      "cls": "plan",
      "delay": 0,
@@ -126,10 +142,10 @@
      "date": "2027-01-06",
      "label": "1/6 (수)",
      "label_en": "Wed 1/6",
-     "dep": "03:30",
-     "arr": "18:30",
-     "sched_dep_eff": "03:30",
-     "sched_arr_eff": "18:30",
+     "dep": "03:10",
+     "arr": "18:10",
+     "sched_dep_eff": "03:10",
+     "sched_arr_eff": "18:10",
      "kind": "plan",
      "cls": "plan",
      "delay": 0,
@@ -139,10 +155,10 @@
      "date": "2027-01-07",
      "label": "1/7 (목)",
      "label_en": "Thu 1/7",
-     "dep": "03:30",
-     "arr": "18:30",
-     "sched_dep_eff": "03:30",
-     "sched_arr_eff": "18:30",
+     "dep": "03:10",
+     "arr": "18:10",
+     "sched_dep_eff": "03:10",
+     "sched_arr_eff": "18:10",
      "kind": "plan",
      "cls": "plan",
      "delay": 0,
@@ -152,10 +168,10 @@
      "date": "2027-01-08",
      "label": "1/8 (금)",
      "label_en": "Fri 1/8",
-     "dep": "03:30",
-     "arr": "18:30",
-     "sched_dep_eff": "03:30",
-     "sched_arr_eff": "18:30",
+     "dep": "03:10",
+     "arr": "18:10",
+     "sched_dep_eff": "03:10",
+     "sched_arr_eff": "18:10",
      "kind": "plan",
      "cls": "plan",
      "delay": 0,
@@ -165,10 +181,10 @@
      "date": "2027-01-09",
      "label": "1/9 (토)",
      "label_en": "Sat 1/9",
-     "dep": "03:30",
-     "arr": "18:30",
-     "sched_dep_eff": "03:30",
-     "sched_arr_eff": "18:30",
+     "dep": "03:10",
+     "arr": "18:10",
+     "sched_dep_eff": "03:10",
+     "sched_arr_eff": "18:10",
      "kind": "plan",
      "cls": "plan",
      "delay": 0,
@@ -176,15 +192,6 @@
     }
    ],
    "position": null,
-   "board": {
-    "korea": {
-     "status": "Arrived",
-     "sched": "1810",
-     "est": "1807",
-     "airport": "DOH",
-     "source": "ICN"
-    }
-   },
    "last_done": {
     "date": "2027-01-02",
     "label": "1/2 (토)",
@@ -193,8 +200,7 @@
     "arr": "18:07",
     "kind": "landed",
     "cls": "good",
-    "delay": 0,
-    "delay_arr": 0,
+    "delay": 3,
     "confirmed": true
    }
   },
@@ -223,7 +229,7 @@
      "date": "2027-01-02",
      "label": "1/2 (토)",
      "label_en": "Sat 1/2",
-     "dep": "00:57",
+     "dep": "00:55",
      "arr": "06:51",
      "sched_dep_eff": "01:20",
      "sched_arr_eff": "05:20",
@@ -231,18 +237,8 @@
      "cls": "good",
      "delay": 101,
      "confirmed": true,
-     "delay_dep": 0,
-     "delay_arr": 101,
-     "board": {
-      "korea": {
-       "status": "Departure",
-       "sched": "0020",
-       "est": "0057",
-       "airport": "DOH",
-       "source": "ICN"
-      }
-     },
-     "board_ok": true
+     "delay_dep": 35,
+     "delay_arr": 101
     },
     {
      "date": "2027-01-03",
@@ -337,25 +333,16 @@
     }
    ],
    "position": null,
-   "board": {
-    "korea": {
-     "status": "Departure",
-     "sched": "0020",
-     "est": "0057",
-     "airport": "DOH",
-     "source": "ICN"
-    }
-   },
    "last_done": {
     "date": "2027-01-02",
     "label": "1/2 (토)",
     "label_en": "Sat 1/2",
-    "dep": "00:57",
+    "dep": "00:55",
     "arr": "06:51",
     "kind": "landed",
     "cls": "good",
     "delay": 101,
-    "delay_dep": 0,
+    "delay_dep": 35,
     "delay_arr": 101,
     "confirmed": true
    }
@@ -399,10 +386,10 @@
      "date": "2027-01-07",
      "label": "1/7 (목)",
      "label_en": "Thu 1/7",
-     "dep": "20:25",
-     "arr": "익일 11:25",
-     "sched_dep_eff": "20:25",
-     "sched_arr_eff": "11:25",
+     "dep": "19:30",
+     "arr": "익일 10:30",
+     "sched_dep_eff": "19:30",
+     "sched_arr_eff": "10:30",
      "kind": "plan",
      "cls": "plan",
      "delay": 0,
@@ -412,10 +399,10 @@
      "date": "2027-01-14",
      "label": "1/14 (목)",
      "label_en": "Thu 1/14",
-     "dep": "20:25",
-     "arr": "익일 11:25",
-     "sched_dep_eff": "20:25",
-     "sched_arr_eff": "11:25",
+     "dep": "19:30",
+     "arr": "익일 10:30",
+     "sched_dep_eff": "19:30",
+     "sched_arr_eff": "10:30",
      "kind": "plan",
      "cls": "plan",
      "delay": 0,
@@ -519,13 +506,6 @@
   "extra_flights": [],
   "schedule_review": [
    {
-    "flight": "QR858",
-    "field": "dep",
-    "expected": "03:30",
-    "observed": "03:10",
-    "from": "2027-01-02"
-   },
-   {
     "flight": "QR859",
     "field": "dep",
     "expected": "01:20",
@@ -536,40 +516,12 @@
   ]
  },
  "boards": {
-  "checked_at_utc": "2027-01-02T10:22:07+00:00",
+  "checked_at_utc": "2027-01-02T10:32:57+00:00",
   "hamad": {
    "ok": false
   },
   "icn": {
-   "ok": true,
-   "arrivals": {
-    "QR858@2027-01-02": {
-     "status": "Arrived",
-     "sched": "1810",
-     "est": "1807",
-     "airport": "DOH"
-    },
-    "QR862@2027-01-01": {
-     "status": "Arrived",
-     "sched": "1030",
-     "est": "1048",
-     "airport": "DOH"
-    },
-    "QR858@2027-01-01": {
-     "status": "Arrived",
-     "sched": "1715",
-     "est": "1804",
-     "airport": "DOH"
-    }
-   },
-   "departures": {
-    "QR859@2027-01-02": {
-     "status": "Departure",
-     "sched": "0020",
-     "est": "0057",
-     "airport": "DOH"
-    }
-   }
+   "ok": false
   }
  },
  "icn_future": {
@@ -596,7 +548,7 @@
   }
  },
  "integrity": {
-  "checked_at_utc": "2027-01-02T10:28:02+00:00",
+  "checked_at_utc": "2027-01-02T10:38:43+00:00",
   "flags": [],
   "material": false
  }
