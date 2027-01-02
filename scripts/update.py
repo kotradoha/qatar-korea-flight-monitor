@@ -630,6 +630,7 @@ def _airspace_unavailable():
         "risk_level": None, "risk_desc": None,
         "keyword_closed": False, "open_stated": False, "closure_stated": False,
         "warning_stated": False, "advisories": [],
+        "parse_degraded": True,            # 아예 못 읽은 경우도 '판독 열화'로 명시(스키마 일관성)
         "source": "https://safeairspace.net/qatar/",
         "checked_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "ok": False,
@@ -659,6 +660,17 @@ def fetch_airspace(prev):
         closure_stated = _airspace_closure_stated(low)
         warning_stated = _airspace_warning_stated(low)
         closed = closure_stated and not open_stated   # 현재 폐쇄 진술 + 열림 진술 없음일 때만
+        advisories = parse_advisories(text)
+        # ★ 판독 열화 감지(2027-01-02 추가). SafeAirspace 가 회원제(OPSGROUP)로 바뀐 뒤
+        #   페이지에는 'qatar/airspace/risk' 같은 단어가 남아 sentinel 은 통과하지만, 정작
+        #   위험등급 줄이 사라져 risk_level 이 None 으로 내려온다. 그 상태에서도 ok=True 라
+        #   '영공을 확인했다'처럼 보이는 것이 오늘 드러난 문제였다(실제로는 판독이 멈춰 있었다).
+        #   등급도 권고도 하나도 못 읽었으면 '판독 열화'로 표시하고, 아래 등급 산출에서
+        #   절대 '정상(open/초록)'으로 떨어지지 않게 한다.
+        parse_degraded = (risk_level is None and not advisories)
+        if parse_degraded:
+            print("[warn] airspace: risk level unreadable (page likely members-only) "
+                  "→ parse_degraded, never green", file=sys.stderr)
         return {
             "risk_level": risk_level,
             "risk_desc": risk_desc,            # 등급 서술(예: "Caution")
@@ -666,7 +678,8 @@ def fetch_airspace(prev):
             "open_stated": open_stated,        # 현재 '정상/열림' 명시 여부(투명성용)
             "closure_stated": closure_stated,  # 현재형 폐쇄 문구 매칭 여부(투명성용)
             "warning_stated": warning_stated,  # 회피/고위험 강한 권고 문구(거짓 정상 방지)
-            "advisories": parse_advisories(text),
+            "advisories": advisories,
+            "parse_degraded": parse_degraded,  # 등급·권고를 하나도 못 읽음(= 자동추적 사실상 정지)
             "source": "https://safeairspace.net/qatar/",
             "checked_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "ok": True,
@@ -784,12 +797,17 @@ def _hhmm_tz(ts, tz):
         return ""
 
 
-def fetch_hamad_board(now_utc, arrivals=False, timeout=12, keep=None):
+def fetch_hamad_board(now_utc, arrivals=False, timeout=25, keep=None, retries=4):
     """하마드공항(도하) 공식 전광판 FIDS API에서 QR 편 상태를 가져온다(도하 쪽 전광판, 키 불필요).
     arrivals=False: 도하 '출발'(QR858·QR862), True: 도하 '도착'(QR859·QR863).
     조회창을 '어제~내일(도하)'로 넓혀, 비행 중이라 도착이 내일 새벽인 편·이미 지나 빠진 편도 포함한다.
     keep: 보관할 편번호 집합(핵심 4편+임시편). 기본은 핵심 4편.
-    반환: {"편명@도하날짜(YYYY-MM-DD)": {status, statusCode, sched, est, other}} / 실패·미검증 시 {}."""
+    반환: {"편명@도하날짜(YYYY-MM-DD)": {status, statusCode, sched, est, other}} / 실패·미검증 시 {}.
+
+    ★ 재시도·타임아웃을 넉넉히 준다(2027-01-02 수정). 하마드 FIDS는 차단이 아니라 간헐 장애를 낸다 —
+      실제 실패 로그는 'Connection reset by peer'와 'SSL handshake timed out'(= TLS 단계에서 끊김)이며,
+      성공하는 실행도 섞여 있다. 종전 timeout=12·retries=1(단 1회 시도)로는 이 간헐 장애를 거의 못 넘겨
+      도하 쪽 전광판이 100런 넘게 비었다. 시도 횟수를 늘려 같은 실행 안에서 넘기도록 한다."""
     keep = keep or KOREA_FLIGHTS
     dnow = now_utc.astimezone(TZ_DOHA)
     # 조회창을 과거로 더 넓힌다(-3일). 주간편(QR862 목요일 출발)의 '직전 도착편' 출발시각을
@@ -801,7 +819,7 @@ def fetch_hamad_board(now_utc, arrivals=False, timeout=12, keep=None):
                                  "startTime": f"{start} 00:00:00", "endTime": f"{end} 23:59:59"})
     url = f"{HIA_BASE}?{qs}"
     try:
-        raw = json.loads(http_get(url, timeout=timeout, retries=1))
+        raw = json.loads(http_get(url, timeout=timeout, retries=retries))
     except (FetchError, ValueError) as e:
         print(f"[warn] HIA board ({typ}) failed: {e}", file=sys.stderr)
         return {}
@@ -847,15 +865,27 @@ QR_ALERT_PAGES = [
     "https://www.qatarairways.com/en/travel-alerts.html",              # 공식 영문 Travel Updates(글로벌)
     "https://www.qatarairways.com/en-sa/travel-alerts.html",           # 지역(걸프) 마켓 — 걸프 운항중단 등 지역공지 게재
     "https://www.qatarairways.com/tradeportal/ko-kr/airline_news.html",  # 공식 한국어 트레이드포털 뉴스
+    # ↓ 2027-01-02 추가. 로캘마다 캐시 시점이 달라 한 로캘이 옛 저장본을 주는 동안 다른 로캘엔
+    #   최신 공지가 떠 있는 경우가 잦다(1/2 중동 정세 operational update 가 그랬다).
+    #   도하 현지·한국 마켓을 함께 본다.
+    "https://www.qatarairways.com/en-qa/travel-alerts.html",           # 카타르 현지 마켓
+    "https://www.qatarairways.com/en-kr/travel-alerts.html",            # 한국 마켓(한국 노선 공지 1순위)
 ]
 
 
 def _scan_qr_official_page(url):
     """카타르항공 공식 페이지(영문 Travel Updates / 한국어 트레이드포털)의 헤드라인에서 '운항 관련' 공지만 감지.
-    일반 안내(마일리지·수하물·라운지·요금·비자 등)는 제외. 페이지가 안 읽히면 조용히 빈 목록(거짓 표기 방지)."""
+    일반 안내(마일리지·수하물·라운지·요금·비자 등)는 제외.
+
+    반환: (공지목록, 상태) — 상태는 "ok"(페이지를 정상 판독) / "unreadable"(접속 실패·차단·페이지 아님).
+    ★ 종전에는 '공지 없음'과 '페이지를 못 읽음'을 둘 다 빈 목록으로 돌려줘 구분이 불가능했다.
+      그 탓에 2027-01-02 중동 정세 공지가 공식 사이트에 떠 있는데도 수집 0건이 되었고,
+      '공지 0건 = 공식과 정합'이라는 판정이 그대로 오판으로 이어졌다. 그래서 상태를 함께 돌려준다."""
     OP = re.compile(
         r"suspen|cancel|resum|disrupt|diver(?:t|sion)|\bhalt|ground|not\s+operat|will\s+not\s+fly|"
         r"temporar\w{0,3}\s+(?:stop|hold|suspen)|airspace|no[- ]fly|"
+        r"delay|delayed|delays|"        # ← 2027-01-02 추가. 한국어 '지연'만 있고 영어 delay 가 빠져 있어
+                                        #    "delays across its flights from Doha" 공지가 안 걸렸다.
         r"중단|중지|재개|결항|회항|지연|운항.{0,6}(?:변경|중단|재개|정상)|감편|증편|정상화|비정상|영공",
         re.IGNORECASE)
     GEN = re.compile(
@@ -869,11 +899,23 @@ def _scan_qr_official_page(url):
         re.IGNORECASE)
     try:
         html = http_get(url)
-    except FetchError:
-        return []
+    except FetchError as e:
+        print(f"[warn] qr page unreachable ({url}): {e}", file=sys.stderr)
+        return [], "unreadable"
     low = html.lower()
-    if "qatar" not in low:                          # 콘텐츠 검증(sentinel): 실제 QR 페이지가 아니면 신뢰 불가
-        return []
+    # 콘텐츠 검증(sentinel) 강화(2027-01-02). 종전엔 'qatar' 한 단어만 있으면 통과해, 차단/오류 페이지도
+    # '정상 판독·공지 0건'으로 처리됐다. ① 차단·봇검사 페이지 ② 본문이 거의 없는 껍데기(JS 셸)
+    # ③ 공지 페이지 같지 않은 문서 는 모두 '판독 실패'로 돌려 '공지 없음'과 구분한다.
+    if re.search(r"access\s+denied|request\s+blocked|forbidden|are\s+you\s+a\s+human|"
+                 r"captcha|unusual\s+traffic|rate\s*limit|temporarily\s+unavailable", low):
+        print(f"[warn] qr page blocked ({url})", file=sys.stderr)
+        return [], "unreadable"
+    if "qatar" not in low or len(re.sub(r"<[^>]+>", " ", html).strip()) < 800:
+        print(f"[warn] qr page content unrecognized ({url})", file=sys.stderr)
+        return [], "unreadable"
+    if not re.search(r"travel\s*(?:alert|update)|news|공지|안내|update", low):
+        print(f"[warn] qr page not a notice page ({url})", file=sys.stderr)
+        return [], "unreadable"
     out, seen = [], set()
 
     def _add(txt):
@@ -893,7 +935,7 @@ def _scan_qr_official_page(url):
     for m in re.finditer(r"<h[1-4][^>]*>(.*?)</h[1-4]>", html, re.IGNORECASE | re.DOTALL):
         _add(re.sub(r"<[^>]+>", " ", m.group(1)))
         if len(out) >= 6:
-            return out
+            return out, "ok"
     # (2) 아코디언/버튼 등 heading 외 마크업 대비 — 카타르항공 공지 제목은 'DD Month YYYY: 제목' 형식이 많다.
     #     본문 텍스트를 날짜-접두 마커로 쪼개 각 조각의 앞부분(제목)을 검사한다(마켓 페이지의 걸프 운항중단 등 포착).
     text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))
@@ -904,25 +946,36 @@ def _scan_qr_official_page(url):
         _add(seg)
         if len(out) >= 8:
             break
-    return out
+    return out, "ok"
 
 
 def fetch_qr_alerts():
-    """카타르항공 공식 페이지들(영문 Travel Updates + 한국어 트레이드포털)에서 '운항 관련' 공지 자동 감지(보조).
-    반환: [{title,title_en,title_ar,date,until,url,source}]. 실패/미검증 시 빈 목록.
-    ※ 신뢰 채널은 운영자 지정(manual_notice.json 의 qr_notices)이며, 이 자동 감지는 보조 수단이다."""
+    """카타르항공 공식 페이지들(영문 Travel Updates + 지역 마켓 + 한국어 트레이드포털)에서
+    '운항 관련' 공지 자동 감지(보조).
+    반환: (공지목록, 수집상태) — 수집상태 = {"pages_total":n, "pages_ok":m, "unreadable":[url...]}.
+    ※ 신뢰 채널은 운영자 지정(manual_notice.json 의 qr_notices)이며, 이 자동 감지는 보조 수단이다.
+    ★ pages_ok 를 함께 돌려주는 이유(2027-01-02): 공지 0건이 '정말 공지가 없음'인지
+      '한 페이지도 못 읽음'인지 구분할 수 있어야, 공지 0건을 근거로 '공식과 정합'이라고
+      단정하는 오판을 막을 수 있다. pages_ok==0 이면 공지 0건은 '모름'이지 '없음'이 아니다."""
     out, seen = [], set()
+    health = {"pages_total": len(QR_ALERT_PAGES), "pages_ok": 0, "unreadable": []}
     for url in QR_ALERT_PAGES:
         try:
-            for a in _scan_qr_official_page(url):
+            items, status = _scan_qr_official_page(url)
+            if status == "ok":
+                health["pages_ok"] += 1
+            else:
+                health["unreadable"].append(url)
+            for a in items:
                 k = re.sub(r"\W+", "", (a.get("title") or "").lower())
                 if not k or k in seen:
                     continue
                 seen.add(k)
                 out.append(a)
         except Exception as e:  # noqa: BLE001
+            health["unreadable"].append(url)
             print(f"[warn] qr official scan ({url}): {e}", file=sys.stderr)
-    return out
+    return out, health
 
 
 # 제3자 뉴스에서 제외할 상시성(가이드·정보성)·동호인·홍보 콘텐츠 패턴(잡음). 이월분 재검증에도 공유한다.
@@ -1986,6 +2039,11 @@ def main():
     elif concern or cancel_recent >= 2:
         # 권고/회피·고위험 문구/상승등급, 또는 다수 결항 → '주의'(거짓 정상 방지)
         level = "caution"
+    elif airspace.get("parse_degraded"):
+        # 등급·권고를 하나도 못 읽은 상태(회원제 전환 등)에서는 '정상(초록)'으로 내리지 않는다.
+        #   카타르 영공 기준선이 'Level 3 Caution'(2026-09-04 이후 불변)이므로 주의로 둔다.
+        #   운영자가 확실히 확인했으면 manual_notice.json 의 airspace_status 로 덮어쓸 수 있다.
+        level = "caution"
     else:
         level = "open"                       # 특이 신호 없음 → 정상
     airspace["level"] = level
@@ -2071,8 +2129,10 @@ def main():
     #   운영자 지정분과 중복이면 건너뛴다 — 문자열 유사 + '주제어(지명 등) 2개 이상 겹침'도 중복으로 본다
     #   (예: 운영자가 '바레인·쿠웨이트·에르빌 중단'을 넣었으면 자동 감지된 같은 공지는 생략). 실패해도 조용히 넘어간다.
     _op_topics = [_topic_words((n.get("title_en") or "") + " " + (n.get("title") or "")) for n in qr_notices]
+    qr_scan = {"pages_total": len(QR_ALERT_PAGES), "pages_ok": 0, "unreadable": []}
     try:
-        for a in fetch_qr_alerts():
+        _qr_auto, qr_scan = fetch_qr_alerts()
+        for a in _qr_auto:
             k = re.sub(r"\s+", "", a.get("title_en") or "").lower()
             if not k or any(k in s or s in k for s in _qn_seen):
                 continue
@@ -2165,6 +2225,29 @@ def main():
             boards["hamad"] = {"ok": True, "departures": ham_dep, "arrivals": ham_arr}
     except Exception as e:  # noqa: BLE001
         print(f"[warn] HIA board stage: {e}", file=sys.stderr)
+    # ── 하마드 전광판을 못 받은 실행: 직전 실행의 행을 그대로 이월한다(2027-01-02 추가) ─────────
+    #   도하 쪽은 출발 실측(전광판 sched↔est)의 유일한 근거라, 통째로 비면 '출발이 몇 분 늦었는지'를
+    #   아예 계산할 수 없다. 간헐 장애(TLS 리셋)로 한두 실행을 놓쳐도 판정이 끊기지 않도록 이월한다.
+    #   ★ 이번 실행에서 받은 값이 아니므로 ok=False 를 유지하고 stale=True·stale_since 를 남긴다.
+    #     (ok=True 로 올리면 보는 쪽이 '지금 전광판을 확인했다'고 오인하므로 절대 올리지 않는다.)
+    #   과거·완주편 행은 시간이 지나도 값이 바뀌지 않아 이월해도 안전하고, 당일 진행 중인 편은
+    #   stale_since 로 언제 기준인지 드러난다.
+    if not (ham_dep or ham_arr):
+        _pboards = (prev or {}).get("boards") or {}
+        _ph = _pboards.get("hamad") or {}
+        _pdep = _ph.get("departures") or {}
+        _parr = _ph.get("arrivals") or {}
+        if _pdep or _parr:
+            ham_dep, ham_arr = _pdep, _parr
+            boards["hamad"] = {
+                "ok": False, "stale": True,
+                "stale_since": (_ph.get("stale_since") or _pboards.get("checked_at_utc")
+                                or (prev or {}).get("generated_at_utc")
+                                or now_utc.isoformat(timespec="seconds")),
+                "departures": _pdep, "arrivals": _parr,
+            }
+            print(f"[warn] HIA board: carried over previous rows "
+                  f"(stale_since={boards['hamad']['stale_since']})", file=sys.stderr)
     icn_key = (os.environ.get("ICN_API_KEY") or "").strip()
     if icn_key:
         try:
@@ -2351,6 +2434,9 @@ def main():
         "alerts": alerts,
         "travel_updates": travel_updates,
         "qr_notices": qr_notices,
+        # 공식 공지 페이지 수집 상태(2027-01-02 추가). pages_ok==0 이면 'qr_notices 0건'은
+        # '공지 없음'이 아니라 '확인 못 함'이다 — 정합 판정의 근거로 쓰면 안 된다.
+        "qr_scan": qr_scan,
         "news_notices": news_notices,
         "news_scanned_utc": news_scanned_utc,
         "news_since_utc": news_since_utc,
