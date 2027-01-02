@@ -31,9 +31,16 @@
   ],
   "route_notes": [
     {
-      "title": "한국 노선 결항 없음 — 1/3~1/8 도하→인천 QR858 전 날짜 정상 예약 가능 (1/2 예매화면 확인)",
-      "title_en": "No cancellations on Korea routes - QR858 Doha-Incheon bookable on all dates 3-8 Jan (checked 2 Jan)",
-      "title_ar": "لا إلغاءات على خطوط كوريا - رحلة QR858 من الدوحة إلى إنتشون متاحة للحجز في جميع أيام 3-8 يناير",
+      "title": "QR859 1/3편(인천 00:20 출발) — 하마드공항 전광판에 '결항(Cancelled)' 표시. 1/2 14:15 도하 기준이며 항공사 공식 확인 전이라 미확정입니다. 탑승 예정이시면 공항 출발 전 카타르항공에 직접 확인하세요.",
+      "title_en": "QR859 on 3 Jan (dep Incheon 00:20) is shown as Cancelled on the Hamad Airport board as of 14:15 Doha, 2 Jan. Not yet confirmed by the airline - if you are booked, please check directly with Qatar Airways before travelling to the airport.",
+      "title_ar": "تُظهر شاشة مطار حمد الرحلة QR859 ليوم 3 يناير (مغادرة إنتشون 00:20) على أنها ملغاة حتى الساعة 14:15 بتوقيت الدوحة في 2 يناير. لم تؤكدها الخطوط الجوية القطرية رسمياً بعد - يُرجى التحقق مباشرة مع الخطوط قبل التوجه إلى المطار.",
+      "date": "2027-01-02",
+      "until": "2027-01-04"
+    },
+    {
+      "title": "도하 → 인천 QR858: 1/3~1/8 전 날짜 정상 예약 가능 (1/2 예매화면 확인). ※ 반대방향 인천 → 도하 QR859 1/3편은 위 항목을 확인하세요.",
+      "title_en": "Doha to Incheon QR858: bookable on all dates 3-8 Jan (checked 2 Jan). Note: for the Incheon to Doha QR859 on 3 Jan, see the item above.",
+      "title_ar": "الدوحة إلى إنتشون QR858: متاحة للحجز في جميع أيام 3-8 يناير (تم التحقق في 2 يناير). ملاحظة: بخصوص رحلة QR859 من إنتشون إلى الدوحة في 3 يناير، راجع البند أعلاه.",
       "date": "2027-01-02",
       "until": "2027-01-09"
     },
