@@ -691,6 +691,108 @@ def fetch_airspace(prev):
 
 # 인천공항 공식 '여객편 운항 현황 상세 조회' API(공공데이터포털 B551177).
 # 예전 실시간판(StatusOfPassengerFlightsOdp)은 '오늘(서울)'만 제공해, 이미 착륙해 전광판에서
+# ── EASA 공역 권고(CZIB) — 영공 자동추적의 '공식' 소스 ────────────────────────────────────────
+#   SafeAirspace 가 회원제(OPSGROUP)로 전환(2026-11-19)된 뒤 영공 자동판독이 사실상 멈췄다.
+#   EASA(유럽항공안전청)는 같은 성격의 공역 위험 권고를 '기관 공식'으로, 기계판독 가능한 RSS 로
+#   발행한다(항목: 제목·링크·발행일). 상세 페이지에 대상 FIR·상태·유효기간·권고문이 모두 들어 있어
+#   '도하 FIR(OTDF) 이 대상에 포함되는가'를 근거를 갖고 판정할 수 있다.
+#   ※ 주의(표기 원칙): EASA CZIB 은 'EU 항공사 대상 권고'이지 카타르 당국의 영공 폐쇄 고시가 아니다.
+#     따라서 이 신호로 level 을 'closed'(빨강)로 올리지 않는다 — 카타르항공은 EASA 운항자가 아니며
+#     실제로 운항 중인데 폐쇄로 표기하면 교민에게 과장된 신호가 간다. '정상(초록) 금지 + 권고 표기'까지만 한다.
+EASA_CZIB_FEED = "https://www.easa.europa.eu/en/domains/air-operations/czibs/feed.xml"
+# 상세 조회 대상을 고르는 제목 필터(호출량 관리). 도하 FIR 이 걸릴 수 있는 권역만 본다.
+_EASA_TITLE_SCOPE = re.compile(
+    r"middle\s+east|persian\s+gulf|gulf\s+of\s+oman|arabian|qatar|doha|"
+    r"bahrain|kuwait|saudi|emirates|\buae\b|\boman\b|\biran\b|\biraq\b",
+    re.IGNORECASE)
+
+
+def _easa_parse_detail(text, url):
+    """CZIB 상세 페이지(태그 제거된 본문)에서 판정에 필요한 항목만 뽑는다.
+    반환: dict / 형식이 아니면 None. (파서는 본문 텍스트만 받으므로 단위 테스트가 가능하다.)"""
+    flat = re.sub(r"\s+", " ", text or "")
+    low = flat.lower()
+    if "czib" not in low:
+        return None
+    m = re.search(r"CZIB[-\s]?(\d{4})[-\s]?(\d{1,3})\s*(-?\s*R\s*\d+)?", flat, re.IGNORECASE)
+    czib = ("CZIB-{}-{}{}".format(m.group(1), m.group(2),
+                                  ("-" + re.sub(r"\s+", "", m.group(3)).lstrip("-"))
+                                  if m.group(3) else "")) if m else ""
+    # 상태: 명시된 것만 신뢰한다. withdrawn/suspended 가 보이면 현행 아님, active 면 현행, 그 외는 모름(None).
+    if re.search(r"status\s*:?\s*(withdrawn|suspended)", low):
+        active = False
+    elif re.search(r"status\s*:?\s*active", low):
+        active = True
+    else:
+        active = None
+    mv = re.search(r"valid\s*until\s*:?\s*(\d{1,2}/\d{1,2}/\d{4})", flat, re.IGNORECASE)
+    valid_until = mv.group(1) if mv else ""
+    # 도하 FIR 이 '대상 공역'에 들어 있는가. OTDF 는 도하 FIR 의 ICAO 코드라 가장 확실한 근거다.
+    qatar_in_scope = bool(re.search(r"\botdf\b|doha\s*fir|qatar\s*\(", low)
+                          or re.search(r"airspace\s+of:.{0,400}?\bqatar\b", low))
+    no_fly = bool(re.search(r"not\s+operate\s+within\s+the\s+affected\s+airspace", low))
+    return {"czib": czib, "title": "", "url": url, "active": active,
+            "valid_until": valid_until, "qatar_in_scope": qatar_in_scope,
+            "no_fly_recommended": no_fly}
+
+
+def _easa_expired(valid_until, today):
+    """'DD/MM/YYYY' 유효기간이 오늘(date)보다 과거면 True. 빈 값·형식 불명은 False(만료로 단정하지 않음)."""
+    try:
+        dd, mm, yy = [int(x) for x in str(valid_until).split("/")]
+        return date(yy, mm, dd) < today
+    except (ValueError, TypeError):
+        return False
+
+
+def fetch_easa_czib(now_utc, max_detail=3, timeout=20):
+    """EASA 공역 권고(CZIB) 중 '도하 FIR 에 해당하는 현행 건'을 찾아 돌려준다.
+    반환: {"ok":bool, "checked_at_utc":..., "items":[...], "qatar_no_fly":bool, "source":...}
+      ok=False 면 '확인 못 함'이며 '권고 없음'이 아니다(공지 수집과 같은 원칙)."""
+    out = {"ok": False, "checked_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+           "items": [], "qatar_no_fly": False, "source": EASA_CZIB_FEED}
+    try:
+        xml = http_get(EASA_CZIB_FEED, timeout=timeout, retries=3)
+    except FetchError as e:
+        print(f"[warn] EASA CZIB feed failed: {e}", file=sys.stderr)
+        return out
+    if "<item" not in xml.lower():
+        print("[warn] EASA CZIB feed: not an RSS feed (sentinel missing)", file=sys.stderr)
+        return out
+    out["ok"] = True
+    today = now_utc.astimezone(TZ_DOHA).date()
+    items = re.findall(r"<item>(.*?)</item>", xml, re.IGNORECASE | re.DOTALL)
+    checked = 0
+    for raw in items:
+        if checked >= max_detail:
+            break
+        t = re.search(r"<title>(.*?)</title>", raw, re.IGNORECASE | re.DOTALL)
+        l = re.search(r"<link>(.*?)</link>", raw, re.IGNORECASE | re.DOTALL)
+        title = re.sub(r"<[^>]+>", "", t.group(1)).strip() if t else ""
+        link = (l.group(1) or "").strip() if l else ""
+        if not link or not _EASA_TITLE_SCOPE.search(title):
+            continue
+        # 피드의 link 는 로캘 접두(/en)가 빠져 나오는 경우가 있다 — 보정해 리다이렉트 의존을 줄인다.
+        if "/en/" not in link:
+            link = link.replace("europa.eu/domains/", "europa.eu/en/domains/")
+        checked += 1
+        try:
+            html = http_get(link, timeout=timeout, retries=2)
+        except FetchError as e:
+            print(f"[warn] EASA CZIB detail failed ({link}): {e}", file=sys.stderr)
+            continue
+        rec = _easa_parse_detail(re.sub(r"<[^>]+>", " ", html), link)
+        if not rec:
+            continue
+        rec["title"] = title
+        rec["expired"] = _easa_expired(rec.get("valid_until"), today)
+        rec["current"] = (rec.get("active") is not False) and not rec["expired"]
+        out["items"].append(rec)
+        if rec["current"] and rec["qatar_in_scope"] and rec["no_fly_recommended"]:
+            out["qatar_no_fly"] = True
+    return out
+
+
 # 빠진 편(어제 운항분)을 맞출 수 없었다. 상세판은 searchday(YYYYMMDD)로 과거·미래 날짜를 조회할 수
 # 있어(D-3~D+6), 오늘+어제(서울) 2일을 조회해 '과거 운항 현황'까지 전광판 기준으로 일치시킨다.
 ICN_BASE = "https://apis.data.go.kr/B551177/StatusOfPassengerFlightsDeOdp"
@@ -1989,6 +2091,33 @@ def main():
             fdict.pop("_sched_change", None)
 
     airspace = fetch_airspace(prev)
+
+    # ── EASA 공역 권고(CZIB) 병합 — SafeAirspace 판독 정지의 공식 대체 근거(2027-01-02 추가) ──────
+    #   도하 FIR(OTDF)이 현행 CZIB 의 대상 공역에 포함되면 권고 코드를 advisories 에 넣는다.
+    #   advisories 가 차면 아래 concern 이 참이 되어 '정상(초록)'으로는 내려가지 않는다.
+    #   단 level 을 'closed'(빨강)로 올리지는 않는다 — EU 항공사 대상 권고이지 카타르의 폐쇄 고시가 아니며,
+    #   실제 운항(카타르항공·하마드)은 계속되기 때문이다. 과장 표기를 막는 것이 이 루틴의 원칙이다.
+    try:
+        easa = fetch_easa_czib(now_utc)
+        airspace["easa"] = easa
+        if easa.get("ok"):
+            _adv = list(airspace.get("advisories") or [])
+            _seen_adv = {str(a.get("code", "")).lower() for a in _adv if isinstance(a, dict)}
+            for _it in easa.get("items", []):
+                if not (_it.get("current") and _it.get("qatar_in_scope")):
+                    continue
+                _code = f"EASA {_it.get('czib') or 'CZIB'}"
+                if _code.lower() in _seen_adv:
+                    continue
+                _seen_adv.add(_code.lower())
+                _adv.append({"code": _code, "valid_until": _it.get("valid_until") or "",
+                             "url": _it.get("url") or "",
+                             "no_fly": bool(_it.get("no_fly_recommended"))})
+            airspace["advisories"] = _adv[:8]
+            # 도하 FIR 에 '전 고도 운항 금지' 권고가 현행이면 별도 플래그로 드러낸다(화면·알림 판정용).
+            airspace["easa_qatar_no_fly"] = bool(easa.get("qatar_no_fly"))
+    except Exception as e:  # noqa: BLE001
+        print(f"[warn] EASA CZIB stage: {e}", file=sys.stderr)
 
     # 영공·공항 폐쇄 레벨 판정: open(정상·초록) / caution(회피권고·주황) / closed(폐쇄 확정·빨강)
     #
