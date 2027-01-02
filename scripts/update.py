@@ -906,10 +906,14 @@ def fetch_hamad_board(now_utc, arrivals=False, timeout=25, keep=None, retries=4)
     keep: 보관할 편번호 집합(핵심 4편+임시편). 기본은 핵심 4편.
     반환: {"편명@도하날짜(YYYY-MM-DD)": {status, statusCode, sched, est, other}} / 실패·미검증 시 {}.
 
-    ★ 재시도·타임아웃을 넉넉히 준다(2027-01-02 수정). 하마드 FIDS는 차단이 아니라 간헐 장애를 낸다 —
-      실제 실패 로그는 'Connection reset by peer'와 'SSL handshake timed out'(= TLS 단계에서 끊김)이며,
-      성공하는 실행도 섞여 있다. 종전 timeout=12·retries=1(단 1회 시도)로는 이 간헐 장애를 거의 못 넘겨
-      도하 쪽 전광판이 100런 넘게 비었다. 시도 횟수를 늘려 같은 실행 안에서 넘기도록 한다."""
+    ★★ 편별 조회로 바꾼다(2027-01-02 수정 — 도하 전광판 장기 실명의 진짜 원인).
+      종전에는 '-3일~+1일, 전 항공사'를 한 번에 받아 관심 4편만 걸러냈다. 그 응답이
+      **약 10MB·7,200편**이다(2027-01-02 실측). 4편 쓰자고 10MB를 받아오던 셈이고,
+      실패 로그의 'Connection reset by peer'·'SSL handshake timed out'은 이 거대 전송이
+      중간에 끊긴 흔적이었다(엔드포인트 자체는 정상 — 같은 시각 브라우저 조회는 성공).
+      FIDS 는 `flightNumber` 파라미터를 지원하며, **같은 4일 창으로 편당 약 6KB**로 줄어든다
+      (QR858 4행 5,959B / QR859 5행 6,284B 실측 = 약 1/1,700). 편별로 나눠 호출한다.
+      실패한 편이 있어도 받은 편은 그대로 쓴다(전부 아니면 전무를 피한다)."""
     keep = keep or KOREA_FLIGHTS
     dnow = now_utc.astimezone(TZ_DOHA)
     # 조회창을 과거로 더 넓힌다(-3일). 주간편(QR862 목요일 출발)의 '직전 도착편' 출발시각을
@@ -917,14 +921,25 @@ def fetch_hamad_board(now_utc, arrivals=False, timeout=25, keep=None, retries=4)
     start = (dnow - timedelta(days=3)).strftime("%d-%m-%Y")
     end = (dnow + timedelta(days=1)).strftime("%d-%m-%Y")
     typ = "arrivals" if arrivals else "departures"
-    qs = urllib.parse.urlencode({"type": typ,
-                                 "startTime": f"{start} 00:00:00", "endTime": f"{end} 23:59:59"})
-    url = f"{HIA_BASE}?{qs}"
-    try:
-        raw = json.loads(http_get(url, timeout=timeout, retries=retries))
-    except (FetchError, ValueError) as e:
-        print(f"[warn] HIA board ({typ}) failed: {e}", file=sys.stderr)
+    flights = []
+    ok_any = False
+    for fno in sorted(keep):
+        qs = urllib.parse.urlencode({"type": typ, "flightNumber": fno,
+                                     "startTime": f"{start} 00:00:00",
+                                     "endTime": f"{end} 23:59:59"})
+        try:
+            part = json.loads(http_get(f"{HIA_BASE}?{qs}", timeout=timeout, retries=retries))
+        except (FetchError, ValueError) as e:
+            print(f"[warn] HIA board ({typ} {fno}) failed: {e}", file=sys.stderr)
+            continue
+        ok_any = True
+        got = part.get("flights")
+        if isinstance(got, list):
+            flights.extend(got)
+    if not ok_any:
+        print(f"[warn] HIA board ({typ}): all per-flight queries failed", file=sys.stderr)
         return {}
+    raw = {"flights": flights}
     out = {}
     try:
         for it in (raw.get("flights") or []):
