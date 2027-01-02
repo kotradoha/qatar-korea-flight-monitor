@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2027-01-02T10:51:31+00:00",
- "generated_at_doha": "2027-01-02 13:51",
- "generated_at_seoul": "2027-01-02 19:51",
+ "generated_at_utc": "2027-01-02T11:02:36+00:00",
+ "generated_at_doha": "2027-01-02 14:02",
+ "generated_at_seoul": "2027-01-02 20:02",
  "degraded": false,
  "fetch_health": {
   "ok": 78,
@@ -14,11 +14,60 @@
   "open_stated": true,
   "closure_stated": true,
   "warning_stated": true,
-  "advisories": [],
+  "advisories": [
+   {
+    "code": "EASA CZIB-2027-01",
+    "valid_until": "04/01/2027",
+    "url": "https://www.easa.europa.eu/en/domains/air-operations/czibs/czib-2027-01",
+    "no_fly": true
+   }
+  ],
   "parse_degraded": true,
   "source": "https://safeairspace.net/qatar/",
-  "checked_at_utc": "2027-01-02T10:51:52+00:00",
+  "checked_at_utc": "2027-01-02T11:02:41+00:00",
   "ok": true,
+  "easa": {
+   "ok": true,
+   "checked_at_utc": "2027-01-02T11:02:41+00:00",
+   "items": [
+    {
+     "czib": "CZIB-2027-01",
+     "title": "Airspace of the Middle East",
+     "url": "https://www.easa.europa.eu/en/domains/air-operations/czibs/czib-2027-01",
+     "active": true,
+     "valid_until": "04/01/2027",
+     "qatar_in_scope": true,
+     "no_fly_recommended": true,
+     "expired": false,
+     "current": true
+    },
+    {
+     "czib": "CZIB-2026-09-R2",
+     "title": "Airspace of Saudi Arabia",
+     "url": "https://www.easa.europa.eu/en/domains/air-operations/czibs/czib-2026-09-r2",
+     "active": false,
+     "valid_until": "31/01/2027",
+     "qatar_in_scope": false,
+     "no_fly_recommended": false,
+     "expired": false,
+     "current": false
+    },
+    {
+     "czib": "CZIB-2026-07-R4",
+     "title": "Airspace of the Persian Gulf and Gulf of Oman",
+     "url": "https://www.easa.europa.eu/en/domains/air-operations/czibs/czib-2026-07r4",
+     "active": false,
+     "valid_until": "31/01/2027",
+     "qatar_in_scope": true,
+     "no_fly_recommended": false,
+     "expired": false,
+     "current": false
+    }
+   ],
+   "qatar_no_fly": true,
+   "source": "https://www.easa.europa.eu/en/domains/air-operations/czibs/feed.xml"
+  },
+  "easa_qatar_no_fly": true,
   "level": "caution",
   "cancel_recent": 0,
   "closed": false,
@@ -35,6 +84,15 @@
    "date": "2027-01-02",
    "until": "2027-01-05",
    "url": "https://www.qatarairways.com/en/travel-alerts.html",
+   "source": "operator"
+  },
+  {
+   "title": "[EASA] 중동 공역 고위험 권고 — 도하 FIR 포함, 1/4까지 (운항 중단 아님)",
+   "title_en": "[EASA] Middle East airspace advisory incl. Doha FIR, until 4 Jan (flights operating)",
+   "title_ar": "[EASA] تحذير عالي الخطورة لأجواء الشرق الأوسط يشمل إقليم معلومات الطيران بالدوحة حتى 4 يناير (الرحلات مستمرة)",
+   "date": "2027-01-02",
+   "until": "2027-01-05",
+   "url": "https://www.easa.europa.eu/en/domains/air-operations/czibs/czib-2027-01",
    "source": "operator"
   }
  ],
@@ -568,7 +626,7 @@
   ]
  },
  "boards": {
-  "checked_at_utc": "2027-01-02T10:51:31+00:00",
+  "checked_at_utc": "2027-01-02T11:02:36+00:00",
   "hamad": {
    "ok": false
   },
@@ -600,6 +658,18 @@
      "sched": "0020",
      "est": "0057",
      "airport": "DOH"
+    },
+    "QR859@2027-01-01": {
+     "status": "Departure",
+     "sched": "0020",
+     "est": "0023",
+     "airport": "DOH"
+    },
+    "QR863@2027-01-01": {
+     "status": "Departure",
+     "sched": "1830",
+     "est": "1826",
+     "airport": "DOH"
     }
    }
   }
@@ -609,15 +679,14 @@
    "2027-01-03": "18:10",
    "2027-01-04": "18:40",
    "2027-01-05": "18:10",
-   "2027-01-07": "18:10",
-   "2027-01-08": "17:15"
+   "2027-01-06": "18:10",
+   "2027-01-08": "18:10"
   },
   "QR862": {
    "2027-01-08": "10:30"
   },
   "QR859": {
    "2027-01-03": "00:20",
-   "2027-01-04": "00:20",
    "2027-01-05": "00:25",
    "2027-01-06": "00:20",
    "2027-01-07": "00:20",
@@ -628,7 +697,7 @@
   }
  },
  "integrity": {
-  "checked_at_utc": "2027-01-02T11:02:28+00:00",
+  "checked_at_utc": "2027-01-02T11:15:53+00:00",
   "flags": [],
   "material": false
  }
