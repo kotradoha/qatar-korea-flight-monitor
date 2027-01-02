@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2027-01-02T12:55:24+00:00",
- "generated_at_doha": "2027-01-02 15:55",
- "generated_at_seoul": "2027-01-02 21:55",
+ "generated_at_utc": "2027-01-02T13:07:35+00:00",
+ "generated_at_doha": "2027-01-02 16:07",
+ "generated_at_seoul": "2027-01-02 22:07",
  "degraded": false,
  "fetch_health": {
   "ok": 78,
@@ -24,11 +24,11 @@
   ],
   "parse_degraded": true,
   "source": "https://safeairspace.net/qatar/",
-  "checked_at_utc": "2027-01-02T12:55:49+00:00",
+  "checked_at_utc": "2027-01-02T13:07:41+00:00",
   "ok": true,
   "easa": {
    "ok": true,
-   "checked_at_utc": "2027-01-02T12:55:49+00:00",
+   "checked_at_utc": "2027-01-02T13:07:41+00:00",
    "items": [
     {
      "czib": "CZIB-2027-01",
@@ -69,12 +69,27 @@
   },
   "easa_qatar_no_fly": true,
   "level": "caution",
-  "cancel_recent": 0,
+  "cancel_recent": 1,
   "closed": false,
   "status": "caution",
   "override": null
  },
- "alerts": [],
+ "alerts": [
+  {
+   "flight": "QR859",
+   "date": "2027-01-02",
+   "type": "delay",
+   "dep": 35,
+   "arr": 89,
+   "minutes": 89,
+   "state": "actual"
+  },
+  {
+   "flight": "QR859",
+   "date": "2027-01-03",
+   "type": "cancelled"
+  }
+ ],
  "travel_updates": [],
  "qr_notices": [
   {
@@ -108,7 +123,7 @@
   ]
  },
  "news_notices": [],
- "news_scanned_utc": "2027-01-02T07:07:29+00:00",
+ "news_scanned_utc": "2027-01-02T13:07:35+00:00",
  "news_since_utc": "2026-07-30T14:02:28+00:00",
  "route_notes": [
   {
@@ -346,23 +361,24 @@
      "date": "2027-01-02",
      "label": "1/2 (토)",
      "label_en": "Sat 1/2",
-     "dep": "00:57",
-     "arr": "06:51",
+     "dep": "00:55",
+     "arr": "06:39",
      "sched_dep_eff": "01:20",
      "sched_arr_eff": "05:20",
      "kind": "landed",
      "cls": "good",
-     "delay": 101,
+     "delay": 89,
      "confirmed": true,
-     "delay_dep": 0,
-     "delay_arr": 101,
+     "delay_dep": 35,
+     "delay_arr": 89,
      "board": {
-      "korea": {
-       "status": "Departure",
-       "sched": "0020",
-       "est": "0057",
-       "airport": "DOH",
-       "source": "ICN"
+      "doha": {
+       "status": "All Bags Delivered",
+       "statusCode": "ABD",
+       "sched": "05:10",
+       "est": "06:39",
+       "other": "ICN",
+       "source": "HIA"
       }
      },
      "board_ok": true
@@ -375,10 +391,22 @@
      "arr": "05:10",
      "sched_dep_eff": "00:20",
      "sched_arr_eff": "05:10",
-     "kind": "sched",
-     "cls": "good",
+     "kind": "cancelled",
+     "cls": "crit",
      "delay": 0,
-     "confirmed": true
+     "confirmed": true,
+     "board": {
+      "doha": {
+       "status": "Cancelled",
+       "statusCode": "CX",
+       "sched": "05:10",
+       "est": "05:10",
+       "other": "ICN",
+       "source": "HIA"
+      }
+     },
+     "delay_arr": 0,
+     "board_ok": true
     },
     {
      "date": "2027-01-04",
@@ -461,25 +489,26 @@
    ],
    "position": null,
    "board": {
-    "korea": {
-     "status": "Departure",
-     "sched": "0020",
-     "est": "0057",
-     "airport": "DOH",
-     "source": "ICN"
+    "doha": {
+     "status": "All Bags Delivered",
+     "statusCode": "ABD",
+     "sched": "05:10",
+     "est": "06:39",
+     "other": "ICN",
+     "source": "HIA"
     }
    },
    "last_done": {
     "date": "2027-01-02",
     "label": "1/2 (토)",
     "label_en": "Sat 1/2",
-    "dep": "00:57",
-    "arr": "06:51",
+    "dep": "00:55",
+    "arr": "06:39",
     "kind": "landed",
     "cls": "good",
-    "delay": 101,
-    "delay_dep": 0,
-    "delay_arr": 101,
+    "delay": 89,
+    "delay_dep": 35,
+    "delay_arr": 89,
     "confirmed": true
    }
   },
@@ -652,7 +681,7 @@
   ]
  },
  "boards": {
-  "checked_at_utc": "2027-01-02T12:55:24+00:00",
+  "checked_at_utc": "2027-01-02T13:07:35+00:00",
   "hamad": {
    "ok": true,
    "departures": {
@@ -683,21 +712,42 @@
      "sched": "03:10",
      "est": "03:13",
      "other": "ICN"
-    },
-    "QR862@2026-12-31": {
-     "status": "Departed",
-     "statusCode": "DP",
-     "sched": "19:55",
-     "est": "20:05",
-     "other": "ICN"
     }
    },
    "arrivals": {
-    "QR863@2027-01-01": {
+    "QR859@2026-12-30": {
      "status": "All Bags Delivered",
      "statusCode": "ABD",
-     "sched": "23:20",
-     "est": "23:25",
+     "sched": "05:10",
+     "est": "05:16",
+     "other": "ICN"
+    },
+    "QR859@2026-12-31": {
+     "status": "All Bags Delivered",
+     "statusCode": "ABD",
+     "sched": "05:10",
+     "est": "05:09",
+     "other": "ICN"
+    },
+    "QR859@2027-01-01": {
+     "status": "All Bags Delivered",
+     "statusCode": "ABD",
+     "sched": "04:50",
+     "est": "04:59",
+     "other": "ICN"
+    },
+    "QR859@2027-01-02": {
+     "status": "All Bags Delivered",
+     "statusCode": "ABD",
+     "sched": "05:10",
+     "est": "06:39",
+     "other": "ICN"
+    },
+    "QR859@2027-01-03": {
+     "status": "Cancelled",
+     "statusCode": "CX",
+     "sched": "05:10",
+     "est": "05:10",
      "other": "ICN"
     }
    }
@@ -725,10 +775,16 @@
     }
    },
    "departures": {
-    "QR859@2027-01-02": {
+    "QR859@2027-01-01": {
      "status": "Departure",
      "sched": "0020",
-     "est": "0057",
+     "est": "0023",
+     "airport": "DOH"
+    },
+    "QR863@2027-01-01": {
+     "status": "Departure",
+     "sched": "1830",
+     "est": "1826",
      "airport": "DOH"
     }
    }
@@ -739,14 +795,15 @@
    "2027-01-03": "18:10",
    "2027-01-04": "18:40",
    "2027-01-05": "18:10",
-   "2027-01-06": "18:10",
-   "2027-01-08": "18:10"
+   "2027-01-07": "18:10",
+   "2027-01-08": "17:15"
   },
   "QR862": {
    "2027-01-08": "10:30"
   },
   "QR859": {
    "2027-01-03": "00:20",
+   "2027-01-04": "00:20",
    "2027-01-05": "00:25",
    "2027-01-06": "00:20",
    "2027-01-07": "00:20",
@@ -757,8 +814,14 @@
   }
  },
  "integrity": {
-  "checked_at_utc": "2027-01-02T13:07:28+00:00",
-  "flags": [],
-  "material": false
+  "checked_at_utc": "2027-01-02T13:23:43+00:00",
+  "flags": [
+   {
+    "code": "new_cancellation",
+    "severity": "high",
+    "detail": "QR859@2027-01-03"
+   }
+  ],
+  "material": true
  }
 }
