@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2027-01-02T11:16:10+00:00",
- "generated_at_doha": "2027-01-02 14:16",
- "generated_at_seoul": "2027-01-02 20:16",
+ "generated_at_utc": "2027-01-02T11:38:06+00:00",
+ "generated_at_doha": "2027-01-02 14:38",
+ "generated_at_seoul": "2027-01-02 20:38",
  "degraded": false,
  "fetch_health": {
   "ok": 78,
@@ -24,11 +24,11 @@
   ],
   "parse_degraded": true,
   "source": "https://safeairspace.net/qatar/",
-  "checked_at_utc": "2027-01-02T11:16:33+00:00",
+  "checked_at_utc": "2027-01-02T11:38:19+00:00",
   "ok": true,
   "easa": {
    "ok": true,
-   "checked_at_utc": "2027-01-02T11:16:33+00:00",
+   "checked_at_utc": "2027-01-02T11:38:19+00:00",
    "items": [
     {
      "czib": "CZIB-2027-01",
@@ -112,9 +112,17 @@
  "news_since_utc": "2026-07-30T14:02:28+00:00",
  "route_notes": [
   {
-   "title": "한국 노선 결항 없음 — 1/3~1/8 도하→인천 QR858 전 날짜 정상 예약 가능 (1/2 예매화면 확인)",
-   "title_en": "No cancellations on Korea routes - QR858 Doha-Incheon bookable on all dates 3-8 Jan (checked 2 Jan)",
-   "title_ar": "لا إلغاءات على خطوط كوريا - رحلة QR858 من الدوحة إلى إنتشون متاحة للحجز في جميع أيام 3-8 يناير",
+   "title": "QR859 1/3편(인천 00:20 출발) — 하마드공항 전광판에 '결항(Cancelled)' 표시. 1/2 14:15 도하 기준이며 항공사 공식 확인 전이라 미확정입니다. 탑승 예정이시면 공항 출발 전 카타르항공에 직접 확인하세요.",
+   "title_en": "QR859 on 3 Jan (dep Incheon 00:20) is shown as Cancelled on the Hamad Airport board as of 14:15 Doha, 2 Jan. Not yet confirmed by the airline - if you are booked, please check directly with Qatar Airways before travelling to the airport.",
+   "title_ar": "تُظهر شاشة مطار حمد الرحلة QR859 ليوم 3 يناير (مغادرة إنتشون 00:20) على أنها ملغاة حتى الساعة 14:15 بتوقيت الدوحة في 2 يناير. لم تؤكدها الخطوط الجوية القطرية رسمياً بعد - يُرجى التحقق مباشرة مع الخطوط قبل التوجه إلى المطار.",
+   "date": "2027-01-02",
+   "until": "2027-01-04",
+   "url": ""
+  },
+  {
+   "title": "도하 → 인천 QR858: 1/3~1/8 전 날짜 정상 예약 가능 (1/2 예매화면 확인). ※ 반대방향 인천 → 도하 QR859 1/3편은 위 항목을 확인하세요.",
+   "title_en": "Doha to Incheon QR858: bookable on all dates 3-8 Jan (checked 2 Jan). Note: for the Incheon to Doha QR859 on 3 Jan, see the item above.",
+   "title_ar": "الدوحة إلى إنتشون QR858: متاحة للحجز في جميع أيام 3-8 يناير (تم التحقق في 2 يناير). ملاحظة: بخصوص رحلة QR859 من إنتشون إلى الدوحة في 3 يناير، راجع البند أعلاه.",
    "date": "2027-01-02",
    "until": "2027-01-09",
    "url": ""
@@ -167,7 +175,27 @@
      "kind": "landed",
      "cls": "good",
      "delay": 3,
-     "confirmed": true
+     "confirmed": true,
+     "board": {
+      "doha": {
+       "status": "Departed",
+       "statusCode": "DP",
+       "sched": "03:10",
+       "est": "03:13",
+       "other": "ICN",
+       "source": "HIA"
+      },
+      "korea": {
+       "status": "Arrived",
+       "sched": "1810",
+       "est": "1807",
+       "airport": "DOH",
+       "source": "ICN"
+      }
+     },
+     "delay_dep": 3,
+     "delay_arr": 0,
+     "board_ok": true
     },
     {
      "date": "2027-01-03",
@@ -262,6 +290,23 @@
     }
    ],
    "position": null,
+   "board": {
+    "doha": {
+     "status": "Departed",
+     "statusCode": "DP",
+     "sched": "03:10",
+     "est": "03:13",
+     "other": "ICN",
+     "source": "HIA"
+    },
+    "korea": {
+     "status": "Arrived",
+     "sched": "1810",
+     "est": "1807",
+     "airport": "DOH",
+     "source": "ICN"
+    }
+   },
    "last_done": {
     "date": "2027-01-02",
     "label": "1/2 (토)",
@@ -271,6 +316,8 @@
     "kind": "landed",
     "cls": "good",
     "delay": 3,
+    "delay_dep": 3,
+    "delay_arr": 0,
     "confirmed": true
    }
   },
@@ -299,7 +346,7 @@
      "date": "2027-01-02",
      "label": "1/2 (토)",
      "label_en": "Sat 1/2",
-     "dep": "00:55",
+     "dep": "00:57",
      "arr": "06:51",
      "sched_dep_eff": "01:20",
      "sched_arr_eff": "05:20",
@@ -307,8 +354,18 @@
      "cls": "good",
      "delay": 101,
      "confirmed": true,
-     "delay_dep": 35,
-     "delay_arr": 101
+     "delay_dep": 0,
+     "delay_arr": 101,
+     "board": {
+      "korea": {
+       "status": "Departure",
+       "sched": "0020",
+       "est": "0057",
+       "airport": "DOH",
+       "source": "ICN"
+      }
+     },
+     "board_ok": true
     },
     {
      "date": "2027-01-03",
@@ -403,16 +460,25 @@
     }
    ],
    "position": null,
+   "board": {
+    "korea": {
+     "status": "Departure",
+     "sched": "0020",
+     "est": "0057",
+     "airport": "DOH",
+     "source": "ICN"
+    }
+   },
    "last_done": {
     "date": "2027-01-02",
     "label": "1/2 (토)",
     "label_en": "Sat 1/2",
-    "dep": "00:55",
+    "dep": "00:57",
     "arr": "06:51",
     "kind": "landed",
     "cls": "good",
     "delay": 101,
-    "delay_dep": 35,
+    "delay_dep": 0,
     "delay_arr": 101,
     "confirmed": true
    }
@@ -586,12 +652,90 @@
   ]
  },
  "boards": {
-  "checked_at_utc": "2027-01-02T11:16:10+00:00",
+  "checked_at_utc": "2027-01-02T11:38:06+00:00",
   "hamad": {
-   "ok": false
+   "ok": true,
+   "departures": {
+    "QR858@2026-12-30": {
+     "status": "Departed",
+     "statusCode": "DP",
+     "sched": "02:15",
+     "est": "02:22",
+     "other": "ICN"
+    },
+    "QR858@2026-12-31": {
+     "status": "Departed",
+     "statusCode": "DP",
+     "sched": "02:15",
+     "est": "02:21",
+     "other": "ICN"
+    },
+    "QR858@2027-01-01": {
+     "status": "Departed",
+     "statusCode": "DP",
+     "sched": "02:40",
+     "est": "03:04",
+     "other": "ICN"
+    },
+    "QR858@2027-01-02": {
+     "status": "Departed",
+     "statusCode": "DP",
+     "sched": "03:10",
+     "est": "03:13",
+     "other": "ICN"
+    },
+    "QR862@2026-12-31": {
+     "status": "Departed",
+     "statusCode": "DP",
+     "sched": "19:55",
+     "est": "20:05",
+     "other": "ICN"
+    }
+   },
+   "arrivals": {}
   },
   "icn": {
-   "ok": false
+   "ok": true,
+   "arrivals": {
+    "QR858@2027-01-02": {
+     "status": "Arrived",
+     "sched": "1810",
+     "est": "1807",
+     "airport": "DOH"
+    },
+    "QR862@2027-01-01": {
+     "status": "Arrived",
+     "sched": "1030",
+     "est": "1048",
+     "airport": "DOH"
+    },
+    "QR858@2027-01-01": {
+     "status": "Arrived",
+     "sched": "1715",
+     "est": "1804",
+     "airport": "DOH"
+    }
+   },
+   "departures": {
+    "QR859@2027-01-02": {
+     "status": "Departure",
+     "sched": "0020",
+     "est": "0057",
+     "airport": "DOH"
+    },
+    "QR859@2027-01-01": {
+     "status": "Departure",
+     "sched": "0020",
+     "est": "0023",
+     "airport": "DOH"
+    },
+    "QR863@2027-01-01": {
+     "status": "Departure",
+     "sched": "1830",
+     "est": "1826",
+     "airport": "DOH"
+    }
+   }
   }
  },
  "icn_future": {
@@ -599,15 +743,14 @@
    "2027-01-03": "18:10",
    "2027-01-04": "18:40",
    "2027-01-05": "18:10",
-   "2027-01-07": "18:10",
-   "2027-01-08": "17:15"
+   "2027-01-06": "18:10",
+   "2027-01-08": "18:10"
   },
   "QR862": {
    "2027-01-08": "10:30"
   },
   "QR859": {
    "2027-01-03": "00:20",
-   "2027-01-04": "00:20",
    "2027-01-05": "00:25",
    "2027-01-06": "00:20",
    "2027-01-07": "00:20",
@@ -618,7 +761,7 @@
   }
  },
  "integrity": {
-  "checked_at_utc": "2027-01-02T11:37:58+00:00",
+  "checked_at_utc": "2027-01-02T11:55:30+00:00",
   "flags": [],
   "material": false
  }
